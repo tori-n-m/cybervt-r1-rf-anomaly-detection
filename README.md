@@ -1,0 +1,12 @@
+# CyberVT R1: RF Anomaly Detection for SCADA
+
+R1 studies whether a software-defined radio (SDR) and a signal analysis pipeline can flag unusual behavior on radio links used by industrial control systems. An alert should show what changed and when. A change in the signal alone does not establish why it happened.
+
+**Status:** Waiting for the HackRF One. Start with generated signals and recorded IQ files. IQ samples are pairs of numbers that represent the amplitude and phase of a signal over time. Keep the hardware setup receive-only.
+
+**First milestone:** Within two weeks of starting, show a normal signal and a simulated interference event on the same time and frequency displays, save the IQ, and have a teammate replay it from the written setup. If the radio arrives, also demonstrate one receive-only capture and replay.
+
+- [Two-week testbed checklist](docs/testbed.md)
+- [Research and meeting plan](docs/research.md)
+
+At the first meeting, assign one owner each for the testbed, dataset review, and detector baseline. Each owner can open an issue with a next step, a success check, and any blocker. Use Issues for work in progress and pull requests for changes the team should review.
