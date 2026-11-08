@@ -6,6 +6,7 @@ R1 studies whether a software-defined radio (SDR) and a signal analysis pipeline
 
 **First milestone:** Within two weeks of starting, show a normal signal and a simulated interference event on the same time and frequency displays, save the IQ, and have a teammate replay it from the written setup. If the radio arrives, also demonstrate one receive-only capture and replay.
 
+- [Run the laptop IQ demo](docs/laptop-demo.md)
 - [Two-week testbed checklist](docs/testbed.md)
 - [Research and meeting plan](docs/research.md)
 
