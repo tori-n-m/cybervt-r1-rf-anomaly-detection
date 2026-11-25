@@ -2,11 +2,12 @@
 
 R1 studies whether a software-defined radio (SDR) and a signal analysis pipeline can flag unusual behavior on radio links used by industrial control systems. An alert should show what changed and when. A change in the signal alone does not establish why it happened.
 
-**Status:** Waiting for the HackRF One. Start with generated signals and recorded IQ files. IQ samples are pairs of numbers that represent the amplitude and phase of a signal over time. Keep the hardware setup receive-only.
+**Status:** HackRF One capture and file replay verified on Windows on November 24, 2026. IQ samples are pairs of numbers that represent the amplitude and phase of a signal over time. Keep the hardware setup receive-only.
 
 **First milestone:** Within two weeks of starting, show a normal signal and a simulated interference event on the same time and frequency displays, save the IQ, and have a teammate replay it from the written setup. If the radio arrives, also demonstrate one receive-only capture and replay.
 
 - [Run the laptop IQ demo](docs/laptop-demo.md)
+- [Use the HackRF capture and replay workflow](docs/hardware-setup.md)
 - [Two-week testbed checklist](docs/testbed.md)
 - [Research and meeting plan](docs/research.md)
 
