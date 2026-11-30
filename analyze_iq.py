@@ -62,14 +62,37 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path, help="IQ file with a same-name JSON sidecar")
     parser.add_argument("--out", required=True, type=Path, help="report directory")
-    parser.add_argument("--band-hz", type=float, default=9_000)
-    parser.add_argument("--threshold", type=float, default=0.02)
+    parser.add_argument("--band-hz", type=float)
+    parser.add_argument("--threshold", type=float)
+    parser.add_argument("--model", type=Path, help="JSON detector fitted by evaluate_detector.py")
     args = parser.parse_args()
-    if not math.isfinite(args.band_hz) or not 0 < args.threshold <= 1:
+    model = None
+    if args.model:
+        if args.band_hz is not None or args.threshold is not None:
+            parser.error("--model supplies its own band and thresholds")
+        from detector import load_model
+        try:
+            model = load_model(args.model)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        args.band_hz = model["band_hz"]
+        args.threshold = model["maximum_band_fraction"]
+    else:
+        args.band_hz = 9_000 if args.band_hz is None else args.band_hz
+        args.threshold = 0.02 if args.threshold is None else args.threshold
+    if (not math.isfinite(args.band_hz) or not 0 <= args.threshold <= 1
+            or (model is None and args.threshold == 0)):
         parser.error("use a finite band center and a threshold in (0, 1]")
 
     try:
         samples, sample_rate = load_capture(args.capture)
+        if model and sample_rate != model["sample_rate_hz"]:
+            raise ValueError("capture sample rate does not match the fitted model")
+        if model and "capture_settings" in model:
+            from detector import capture_settings
+            metadata = json.loads(args.capture.with_suffix(".json").read_text(encoding="utf-8"))
+            if capture_settings(metadata, sample_rate) != model["capture_settings"]:
+                raise ValueError("capture tuning, gains, or processing do not match the fitted model")
         times, mean_power, scores, frequency, average_power = analyze(
             samples, sample_rate, args.band_hz
         )
@@ -77,11 +100,15 @@ def main():
         parser.error(str(exc))
 
     alerts = scores >= args.threshold
+    reasons = np.where(alerts, "extra_band_power", "")
+    if model:
+        from detector import predict
+        alerts, reasons = predict(model, mean_power, scores)
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / "windows.csv").open("w", newline="", encoding="utf-8") as report:
         writer = csv.writer(report)
-        writer.writerow(["start_s", "mean_power", "band_power_fraction", "alert"])
-        writer.writerows(zip(times, mean_power, scores, alerts.astype(int)))
+        writer.writerow(["start_s", "mean_power", "band_power_fraction", "alert", "reason"])
+        writer.writerows(zip(times, mean_power, scores, alerts.astype(int), reasons))
 
     fig, (waveform, spectrum, detector) = plt.subplots(3, 1, figsize=(8, 8))
     count = min(len(samples), max(1, round(sample_rate * 0.002)))
@@ -92,6 +119,7 @@ def main():
                  title="Average spectrum")
     detector.step(times, scores, where="post", label="Power fraction")
     detector.axhline(args.threshold, color="tab:red", linestyle="--", label="Threshold")
+    detector.scatter(times[alerts], scores[alerts], color="tab:orange", label="Flagged window")
     detector.set(xlabel="Window start (s)", ylabel="Fraction of total power",
                  title=f"Detector band: {args.band_hz:g} Hz ± {BAND_HALF_WIDTH_HZ} Hz")
     detector.legend()

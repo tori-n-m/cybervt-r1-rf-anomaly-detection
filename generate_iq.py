@@ -16,6 +16,25 @@ def tone(frequency, time):
     return np.exp(2j * np.pi * frequency * time)
 
 
+def generate_samples(seed, scenario="normal", interference_amplitude=0.2,
+                     interference_hz=INTERFERENCE_HZ):
+    """Generate one independent run with a known event between 1 and 2 seconds."""
+    rng = np.random.default_rng(seed)
+    time = np.arange(SAMPLE_RATE * DURATION) / SAMPLE_RATE
+    amplitude = rng.uniform(0.45, 0.55)
+    noise_level = rng.uniform(0.02, 0.05)
+    samples = amplitude * tone(SIGNAL_HZ, time)
+    active = (time >= 1) & (time < 2)
+    if scenario == "interference":
+        samples[active] += interference_amplitude * tone(interference_hz, time[active])
+    elif scenario == "dropout":
+        samples[active] *= 0.08
+    elif scenario != "normal":
+        raise ValueError(f"unknown scenario: {scenario}")
+    samples += noise_level * (rng.normal(size=time.size) + 1j * rng.normal(size=time.size))
+    return samples
+
+
 def write_capture(directory, name, samples, seed, interference=None):
     iq_path = directory / f"{name}.iq"
     iq_path.write_bytes(samples.astype("<c8").tobytes())
