@@ -1,0 +1,492 @@
+{
+  "data": "synthetic tones with varied signal amplitude and noise",
+  "training_runs": 20,
+  "test_runs": 50,
+  "source_experiment_commit": "da92487da64eec5ec2b4f3d6ffe44994ae059138",
+  "comparison_commit": "e647f0fb904c87377db9c19c94f50303e72d44cc",
+  "software": {
+    "python": "3.12.9",
+    "numpy": "2.2.3",
+    "matplotlib": "3.10.1"
+  },
+  "training_test_hashes_disjoint": true,
+  "test_files": [
+    {
+      "file": "dropout-2060.iq",
+      "sha256": "27d6e26e5698ac8b006978094d4e3bbd845d0060181ffb5e11d1c420eabd9b13"
+    },
+    {
+      "file": "dropout-2061.iq",
+      "sha256": "acced055aa2e750c7d63c8e534f8a29183ea41c9e595290a2f1f04c70237876d"
+    },
+    {
+      "file": "dropout-2062.iq",
+      "sha256": "875efbebfea64bd90a74cad88751d69282c6cf37e55994039931bf617f6bee1e"
+    },
+    {
+      "file": "dropout-2063.iq",
+      "sha256": "149c97b16b1010136bf3722969893b20cb1669033d3dcd631e65586fd636d0e9"
+    },
+    {
+      "file": "dropout-2064.iq",
+      "sha256": "9814b0c9f9c00897725bc92fbab873a200947a82be7acc0083d2cc31800f262c"
+    },
+    {
+      "file": "dropout-2065.iq",
+      "sha256": "d46c57fd742224b9c3f134c0dcb2835463f3cf7b26d75ed21181117a1c3c9411"
+    },
+    {
+      "file": "dropout-2066.iq",
+      "sha256": "fb23cd33fcc45ea190fb8fc50ebd09d9eba28f5fcdee216a9dd039eba181f2e3"
+    },
+    {
+      "file": "dropout-2067.iq",
+      "sha256": "53f2f7864bb32f6c6eaa88d4cc42fc8ec4539d824e14d3fcc784f97cbfbe382f"
+    },
+    {
+      "file": "dropout-2068.iq",
+      "sha256": "271b5ce659d9e27956b5fa70e22620e6bbd48f2ef82cf2a3f3ea949f8cc327dd"
+    },
+    {
+      "file": "dropout-2069.iq",
+      "sha256": "598d1b3dc6f6d3bbb852fc54e6650267a822debb642a65f0ad3bc56206133c4a"
+    },
+    {
+      "file": "normal-2000.iq",
+      "sha256": "88ed8dc4d9c5a38ac7e7bb21332deb325b3c5976da307ed2aea1d22d2c769de3"
+    },
+    {
+      "file": "normal-2001.iq",
+      "sha256": "ffec6bb9d3de0984766a814db54ebe84cb86b1812487ce459e0eb248a82f6c4a"
+    },
+    {
+      "file": "normal-2002.iq",
+      "sha256": "8b8c61de0e97470a33a18e36df31acacb3a3d59a76d039cb9408369a6c55131d"
+    },
+    {
+      "file": "normal-2003.iq",
+      "sha256": "d3152b90817e5f87d17516935838792844560136412d2149f9e641b32aaacdc0"
+    },
+    {
+      "file": "normal-2004.iq",
+      "sha256": "94e77dd2589ee18e706d452f3520a15924c51c825b26d370e417c88101f315ac"
+    },
+    {
+      "file": "normal-2005.iq",
+      "sha256": "0766c9eed3eb1a75738cd6143c016f086a47a13f8cbc45b04d8ec8bc8b366dc2"
+    },
+    {
+      "file": "normal-2006.iq",
+      "sha256": "f99ee6a47595595b7d382a700f94984802b9eaac10b229c97028a0589f2da26c"
+    },
+    {
+      "file": "normal-2007.iq",
+      "sha256": "d42af572bd4158b4d452d40f3d72b034a92b9b6fece61be05751b698ae0a536c"
+    },
+    {
+      "file": "normal-2008.iq",
+      "sha256": "111be44fefce805d1a3bbf4f899607272871dc357b13b602390142b6c2dd77ae"
+    },
+    {
+      "file": "normal-2009.iq",
+      "sha256": "688acb914ee111c624736898360885550584ba522c7ff6f4e94279b7d0734a98"
+    },
+    {
+      "file": "outside_band-2080.iq",
+      "sha256": "820b19c3377f663ca4e5a6eda19f1d314e52cb4bdba3d8b4d4e7c9b8945e3fa0"
+    },
+    {
+      "file": "outside_band-2081.iq",
+      "sha256": "d6950fc1de0533b811f1a52bc6182a3f5b6e5e8b74b25af472e2cdf756546f53"
+    },
+    {
+      "file": "outside_band-2082.iq",
+      "sha256": "ef91ac34c14225f16293cd026922fc132ec1a968758154775020a7ebdd7d4bd4"
+    },
+    {
+      "file": "outside_band-2083.iq",
+      "sha256": "f42338bdef45259693250772716144235f2589b74e00830d4894049221fa55ed"
+    },
+    {
+      "file": "outside_band-2084.iq",
+      "sha256": "07eadef0f1ca790167a1d7d33d48f52ae387bdcffddf1f8c89d99fad373726a3"
+    },
+    {
+      "file": "outside_band-2085.iq",
+      "sha256": "38a6648ab2aad2d168b6c531c771bc1918cb68e5cf41bcba23c9605ee5106679"
+    },
+    {
+      "file": "outside_band-2086.iq",
+      "sha256": "ab3194cad91ffd210e89ea4d81e828a79676c0e018735059008ede1131deda0e"
+    },
+    {
+      "file": "outside_band-2087.iq",
+      "sha256": "4f2a7edafa2366f6d37083d43a841cc571b66cd8b63dc3437fe6efc317549c33"
+    },
+    {
+      "file": "outside_band-2088.iq",
+      "sha256": "d95f31fb2f998dbea5361a5b01a309dbcd20e820ddc0afa3e3371ee7ab87f1c7"
+    },
+    {
+      "file": "outside_band-2089.iq",
+      "sha256": "b84d9f50a1c5caa6e19f7013630396549bcdb81238e2a52e4258664cdc0297be"
+    },
+    {
+      "file": "strong_interference-2040.iq",
+      "sha256": "f08d64844f4ac17c99516d95ef5f67065c4de9b5e2302d5cb9405835d29976a1"
+    },
+    {
+      "file": "strong_interference-2041.iq",
+      "sha256": "acf669a0928955272bf82deceb5ac5733494f03226ab93915388753ed017472e"
+    },
+    {
+      "file": "strong_interference-2042.iq",
+      "sha256": "b5a06d1440bc3f22eb220ebd53727adfa43625040f8c3027064165ca63efeeb1"
+    },
+    {
+      "file": "strong_interference-2043.iq",
+      "sha256": "ec85f57fb561132fcc41fd670755f6d2c0f34659cf1fd0fd68c86cd606eb27c6"
+    },
+    {
+      "file": "strong_interference-2044.iq",
+      "sha256": "8219c73f4b7ad24d70ce2ea5db93feb51f9b940fe8a25eb9c590a89d46770048"
+    },
+    {
+      "file": "strong_interference-2045.iq",
+      "sha256": "e2cc110daca97d01314bb14d566b48b9689153d75550e87aebcf83174acfaa22"
+    },
+    {
+      "file": "strong_interference-2046.iq",
+      "sha256": "fa13e5818c6d981ff35aa96c06cbc7873cf5d32b3909cce2154a4ddb5da78320"
+    },
+    {
+      "file": "strong_interference-2047.iq",
+      "sha256": "0b5652d886f8cb3aa0cb2f6863d0aa2190062e804aea72e834f998ec5159a978"
+    },
+    {
+      "file": "strong_interference-2048.iq",
+      "sha256": "a152ccfa7a39aef9e2434c481ad835037d3eaec97737c17f092814050cde4f65"
+    },
+    {
+      "file": "strong_interference-2049.iq",
+      "sha256": "aab1f47403b3eca5b09a320c6694db4a5924370bfb6cdefad821f318bb840507"
+    },
+    {
+      "file": "weak_interference-2020.iq",
+      "sha256": "ced4ae51419649f75544554567a50d1888f18c404279ed0688553999acc6778b"
+    },
+    {
+      "file": "weak_interference-2021.iq",
+      "sha256": "c79c99166b11e3a28f824f2afca599a5c191b2a9591effad7c78e5394983e21b"
+    },
+    {
+      "file": "weak_interference-2022.iq",
+      "sha256": "8cab3b3b506339df1164ae78bbd764e1c29298b1e2450996be3ff7ecff537372"
+    },
+    {
+      "file": "weak_interference-2023.iq",
+      "sha256": "4b577c01127b01eb96a0c29829954934f9b8eb3eb32d2778e75af3bc7f6d2e83"
+    },
+    {
+      "file": "weak_interference-2024.iq",
+      "sha256": "e01c9a04020a08531f1e26ae315be30ac796d24aa9a93cbb9563a8531e74033d"
+    },
+    {
+      "file": "weak_interference-2025.iq",
+      "sha256": "1037ef944578b67bb630439e5570046dcbed2e4512735b5b0d565aae35a730e7"
+    },
+    {
+      "file": "weak_interference-2026.iq",
+      "sha256": "9de281e4e49ed116bed50534759cb9b98188183390a0023625454490c94e6370"
+    },
+    {
+      "file": "weak_interference-2027.iq",
+      "sha256": "327f270655cec5323a22c61bfaf369de4674e6246ec63230b0f4b3420d66d270"
+    },
+    {
+      "file": "weak_interference-2028.iq",
+      "sha256": "e67058e8352e5532c65700a77b1407a386781a750bbd8a5adca0c1d962e067f8"
+    },
+    {
+      "file": "weak_interference-2029.iq",
+      "sha256": "394bbaa04038a61e6678d07d94aeb4669bb7cad081bea5f15a3c5d650bff47db"
+    }
+  ],
+  "multiband_model": {
+    "kind": "multiband",
+    "version": 1,
+    "sample_rate_hz": 48000,
+    "window_seconds": 0.1,
+    "band_count": 24,
+    "median_log_fraction": [
+      -3.35090512453818,
+      -3.349995853582194,
+      -3.3473763304788204,
+      -3.346058675470673,
+      -3.345665900529135,
+      -3.3469657765225085,
+      -3.3438916283847986,
+      -3.338796880621015,
+      -3.3461940027469037,
+      -3.353183526444004,
+      -3.347439097959202,
+      -3.34361460685363,
+      -3.3458329642642877,
+      -0.00475414715746442,
+      -3.3472619175133973,
+      -3.3448490667317787,
+      -3.349667654478006,
+      -3.3459091454891725,
+      -3.346571913398867,
+      -3.3478718979380373,
+      -3.3464112483215827,
+      -3.3506339710610265,
+      -3.3420603983250072,
+      -3.3468086118432323
+    ],
+    "scale_log_fraction": [
+      0.1758418276667735,
+      0.16578088352155973,
+      0.16518564726444684,
+      0.17261871998687686,
+      0.17449674929534248,
+      0.1846841806691209,
+      0.18063670495289916,
+      0.1762833515024175,
+      0.17854094210527605,
+      0.17442364229159676,
+      0.17986541389907032,
+      0.1693139938346516,
+      0.17454080901070312,
+      0.05,
+      0.16741012642113032,
+      0.18134855351573367,
+      0.16588508822315146,
+      0.18010850528284145,
+      0.1793897680577848,
+      0.16864309294518104,
+      0.17363328461975872,
+      0.17333446455564114,
+      0.18296239427062583,
+      0.17919313257366037
+    ],
+    "score_threshold": 2.2367821030452175,
+    "minimum_power": 0.20339622124219403,
+    "training_windows": 600,
+    "training_files": [
+      {
+        "file": "normal-1000.iq",
+        "sha256": "f43cc084a019351d30338f58f5158fa77855d16fb30facb66811b73004da85a2"
+      },
+      {
+        "file": "normal-1001.iq",
+        "sha256": "887d27a0f3d9819ad5daa1586d8d076aea23bc36c6e3e1ed11fedf6e91eac4ba"
+      },
+      {
+        "file": "normal-1002.iq",
+        "sha256": "f5db17f8d6f12aae4d67e62e55a6b238beeb13aec363f89fa6ebf8ea47901c3e"
+      },
+      {
+        "file": "normal-1003.iq",
+        "sha256": "eb9dd333f2c724b8e3dda198ecc8c510d397965e48c1565c02334f05c187b3ab"
+      },
+      {
+        "file": "normal-1004.iq",
+        "sha256": "a104e3c1286ee3592337ddf3ea59190d368f4f0a697ffe5f088efc186b1fa275"
+      },
+      {
+        "file": "normal-1005.iq",
+        "sha256": "04dba1625b34b9803f1c3bc775167d5c360be56f9c2f6d65a44f5bc0015d0328"
+      },
+      {
+        "file": "normal-1006.iq",
+        "sha256": "cc482ef06a1df23e0da94fa5b8b076ce75af4d6e737bee261028961d5a59759d"
+      },
+      {
+        "file": "normal-1007.iq",
+        "sha256": "3f78be10f68fae9ef4faf4090c72097fcf50f35b5727103b3f115e2fc8d4048c"
+      },
+      {
+        "file": "normal-1008.iq",
+        "sha256": "215a0f3a31b62c37356691f3c0278997050e9a0a76fd0192312528694de308a3"
+      },
+      {
+        "file": "normal-1009.iq",
+        "sha256": "ef2fbb706228fd6c10286486c8a949e7011ec06cba7b3ab6bc80d8631ee12944"
+      },
+      {
+        "file": "normal-1010.iq",
+        "sha256": "e97b8b859e1569f10f3f2ff69d1bab5db51b97185a6eea18095fddba4402022d"
+      },
+      {
+        "file": "normal-1011.iq",
+        "sha256": "b979011cc12352f20f50c37d2b1bf40fefaa0815c8f01c3f5d6f1bf69ef1aa9a"
+      },
+      {
+        "file": "normal-1012.iq",
+        "sha256": "93836ea7dc7fa9158a47bbf1b8c18aae454d7cba2e496616aa79d724d7ca4348"
+      },
+      {
+        "file": "normal-1013.iq",
+        "sha256": "5905096ba6e768eedc5faeb8807a3814131704448cee858da58c31e96c898686"
+      },
+      {
+        "file": "normal-1014.iq",
+        "sha256": "79a59060dd434ea3ef77c77621b1bf2389cbe77993b93676434b6e77f873a1f8"
+      },
+      {
+        "file": "normal-1015.iq",
+        "sha256": "dd0db9855a8685fe014a4d352387a567627935363822cdf3d3d57cbe22b1fb23"
+      },
+      {
+        "file": "normal-1016.iq",
+        "sha256": "4ed7aa1e26960a8665825e31edadc0ad69eb954307a70024800ffce3621bfeb5"
+      },
+      {
+        "file": "normal-1017.iq",
+        "sha256": "c2f278274cef958ed17fdb08d90bc4a924c7589c553c51c187f8dbac01e12463"
+      },
+      {
+        "file": "normal-1018.iq",
+        "sha256": "80b11a18f8305b2c6576f267291e6113227415074ddbc2b1c1e6c346c8debe1b"
+      },
+      {
+        "file": "normal-1019.iq",
+        "sha256": "359df390b4ac5f74e1c4cf3ad6df0234507ed3a7c0a737e2aa9f8f2a5cbeaf82"
+      }
+    ]
+  },
+  "overall": {
+    "narrow": {
+      "tp": 215,
+      "fp": 1,
+      "fn": 185,
+      "tn": 1099,
+      "precision": 0.9953703703703703,
+      "recall": 0.5375,
+      "f1": 0.698051948051948,
+      "false_positive_rate": 0.0009090909090909091
+    },
+    "multiband": {
+      "tp": 300,
+      "fp": 12,
+      "fn": 100,
+      "tn": 1088,
+      "precision": 0.9615384615384616,
+      "recall": 0.75,
+      "f1": 0.8426966292134831,
+      "false_positive_rate": 0.01090909090909091
+    }
+  },
+  "scenarios": {
+    "narrow": {
+      "normal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 300,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0
+      },
+      "weak_interference": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 85,
+        "tn": 200,
+        "precision": 1.0,
+        "recall": 0.15,
+        "f1": 0.2608695652173913,
+        "false_positive_rate": 0.0
+      },
+      "strong_interference": {
+        "tp": 100,
+        "fp": 0,
+        "fn": 0,
+        "tn": 200,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "dropout": {
+        "tp": 100,
+        "fp": 1,
+        "fn": 0,
+        "tn": 199,
+        "precision": 0.9900990099009901,
+        "recall": 1.0,
+        "f1": 0.9950248756218906,
+        "false_positive_rate": 0.005
+      },
+      "outside_band": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 100,
+        "tn": 200,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "multiband": {
+      "normal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 300,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0
+      },
+      "weak_interference": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 100,
+        "tn": 200,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "strong_interference": {
+        "tp": 100,
+        "fp": 0,
+        "fn": 0,
+        "tn": 200,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "dropout": {
+        "tp": 100,
+        "fp": 12,
+        "fn": 0,
+        "tn": 188,
+        "precision": 0.8928571428571429,
+        "recall": 1.0,
+        "f1": 0.9433962264150944,
+        "false_positive_rate": 0.06
+      },
+      "outside_band": {
+        "tp": 100,
+        "fp": 0,
+        "fn": 0,
+        "tn": 200,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic tones and noise require validation with representative industrial RF.",
+    "The 24 bands cover only the recorded bandwidth.",
+    "Weak interference can remain within normal signal variation."
+  ]
+}
