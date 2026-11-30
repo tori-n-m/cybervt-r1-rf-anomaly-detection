@@ -31,6 +31,8 @@ The existing detector flagged 0 of 20 windows in each recording using the demons
 
 ## Next team experiment
 
+See the [November 30 hardware baseline](hardware-baseline-2026-11-30.md) for the ten-recording dataset and measured alert rates.
+
 Repeat a short capture at the same frequency and settings. Ask a teammate to replay it using only this page. Record the capture name, time, receiver settings, and what changed between runs. Then agree with the mentor on the industrial radio link or generated waveform to study, and define which measurable change should trigger an alert.
 
 Keep capture files local. Git ignores `captures/`, `results/`, `*.iq`, and `*.cs8`.
