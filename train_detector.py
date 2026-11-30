@@ -26,6 +26,8 @@ def main():
         for path in args.captures:
             samples, sample_rate = load_capture(path)
             metadata = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+            if metadata.get("injected_interference") is not None:
+                raise ValueError("normal training input is labeled as containing an anomaly")
             current = capture_settings(metadata, sample_rate)
             if settings is not None and settings != current:
                 raise ValueError("normal recordings must share sample rate, source, tuning, gains, and processing")

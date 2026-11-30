@@ -8,6 +8,7 @@ R1 studies whether a software-defined radio (SDR) and a signal analysis pipeline
 
 - [Run the laptop IQ demo](docs/laptop-demo.md)
 - [Train and evaluate the threshold detector](docs/detector-experiment.md)
+- [Compare detectors across frequency bands](docs/frequency-coverage.md)
 - [Use the HackRF capture and replay workflow](docs/hardware-setup.md)
 - [Two-week testbed checklist](docs/testbed.md)
 - [Research and meeting plan](docs/research.md)

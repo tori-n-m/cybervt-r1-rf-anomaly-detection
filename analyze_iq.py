@@ -35,12 +35,11 @@ def load_capture(path):
     return samples, sample_rate
 
 
-def analyze(samples, sample_rate, band_center_hz):
+def spectral_windows(samples, sample_rate):
+    """Shared time and spectral features for all detectors."""
     window_size = round(WINDOW_SECONDS * sample_rate)
     if window_size < 4 or len(samples) < window_size:
         raise ValueError("capture must contain at least one usable 0.1 s window")
-    if abs(band_center_hz) + BAND_HALF_WIDTH_HZ >= sample_rate / 2:
-        raise ValueError("the detection band must be inside the sampled frequency range")
 
     window_count = len(samples) // window_size
     windows = samples[:window_count * window_size].reshape(window_count, window_size)
@@ -48,14 +47,21 @@ def analyze(samples, sample_rate, band_center_hz):
     # Taper each window to reduce spectral leakage caused by abrupt boundaries.
     fft = np.fft.fftshift(np.fft.fft(windows * np.hanning(window_size), axis=1), axes=1)
     power = np.abs(fft) ** 2
+    mean_power = np.mean(np.abs(windows.astype(np.complex128)) ** 2, axis=1)
+    start_times = np.arange(window_count) * window_size / sample_rate
+    return start_times, mean_power, frequency, power
+
+
+def analyze(samples, sample_rate, band_center_hz):
+    if abs(band_center_hz) + BAND_HALF_WIDTH_HZ >= sample_rate / 2:
+        raise ValueError("the detection band must be inside the sampled frequency range")
+    times, mean_power, frequency, power = spectral_windows(samples, sample_rate)
     in_band = np.abs(frequency - band_center_hz) <= BAND_HALF_WIDTH_HZ
     total = power.sum(axis=1)
     band_fraction = np.divide(
         power[:, in_band].sum(axis=1), total, out=np.zeros_like(total), where=total > 0
     )
-    mean_power = np.mean(np.abs(windows.astype(np.complex128)) ** 2, axis=1)
-    start_times = np.arange(window_count) * window_size / sample_rate
-    return start_times, mean_power, band_fraction, frequency, power.mean(axis=0)
+    return times, mean_power, band_fraction, frequency, power.mean(axis=0)
 
 
 def main():
