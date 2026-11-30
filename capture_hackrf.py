@@ -15,6 +15,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frequency", type=int, default=100_000_000, help="center frequency in Hz")
     parser.add_argument("--seconds", type=int, default=2, choices=range(1, 6))
+    parser.add_argument("--lna-gain", type=int, default=16, choices=range(0, 41, 8))
+    parser.add_argument("--vga-gain", type=int, default=16, choices=range(0, 63, 2))
     parser.add_argument("--out", type=Path, required=True, help="new output .iq path")
     args = parser.parse_args()
     if not 88_000_000 <= args.frequency <= 108_000_000:
@@ -35,7 +37,7 @@ def main():
     command = [
         executable, "-r", str(raw_path), "-f", str(args.frequency),
         "-s", "8000000", "-n", str(8_000_000 * args.seconds),
-        "-a", "0", "-p", "0", "-l", "16", "-g", "16",
+        "-a", "0", "-p", "0", "-l", str(args.lna_gain), "-g", str(args.vga_gain),
     ]
     with log_path.open("w", encoding="utf-8") as log:
         try:
@@ -57,7 +59,7 @@ def main():
         "capture_started_utc": started, "antenna": "ANT500",
         "original_sample_rate_hz": 8_000_000, "original_format": "interleaved signed int8",
         "processing": "scale by 1/128, scipy.signal.resample_poly up=1 down=32",
-        "rx_lna_gain_db": 16, "rx_vga_gain_db": 16,
+        "rx_lna_gain_db": args.lna_gain, "rx_vga_gain_db": args.vga_gain,
         "rf_amplifier": False, "antenna_power": False,
         "raw_file": raw_path.name, "capture_log": log_path.name,
         "rail_fraction": float(np.mean((raw == -128) | (raw == 127))),

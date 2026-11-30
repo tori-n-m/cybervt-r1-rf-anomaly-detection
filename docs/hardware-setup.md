@@ -15,6 +15,12 @@ Use a new capture name for each run. Close the replay window to stop playback. R
 
 The capture script uses the FM broadcast band for the first receiver check with the ANT500. It captures signed 8-bit IQ at 8 MS/s, scales it to floating point, filters and downsamples to 250 kS/s, and saves the complex float32 format accepted by the existing analyzer. The center 250 kHz is retained. The original 8 MHz capture stays alongside it as a `.cs8` file. RF amplifier and antenna power stay off, with LNA and VGA gains each at 16 dB.
 
+For a gain comparison, set `--lna-gain` in steps of 8 from 0 to 40 and `--vga-gain` in steps of 2 from 0 to 62. Defaults remain 16 and 16. Both settings are written to the capture metadata, and models trained with different gain settings must be trained again.
+
+```bat
+python capture_hackrf.py --frequency 90700000 --seconds 3 --lna-gain 24 --vga-gain 24 --out captures/fm-907-run.iq
+```
+
 ## First hardware experiment
 
 Two two-second captures succeeded on November 24, 2026. The initial capture was centered at 100 MHz. Analysis of that recording's wider spectrum showed a stronger candidate around 98.7 MHz, which was used for the second capture. This is an observed frequency, with station identity unverified.
