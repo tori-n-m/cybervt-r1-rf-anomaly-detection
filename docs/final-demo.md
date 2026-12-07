@@ -35,6 +35,8 @@ The generated demonstration is a development result, with these settings fixed b
 
 These numbers describe the simplified generated signals. Carry out the official RadioML evaluation and report its own outcomes when data access is available. The statistical comparison uses the same 17 features and normal validation procedure as the Isolation Forest.
 
+The [generated experiment record](../experiments/generated-rfml-2026-12-07.json) contains the source commit, versions, partitions, parameters, and metrics by modulation and SNR.
+
 ## Demo commands
 
 Prepare and train the dataset using [the RFML workflow](rfml-workflow.md). For the live terminal portion, score the saved held-out demo input:
@@ -44,6 +46,8 @@ python score_rfml.py --input results/generated-ml/demo-input.npz --model results
 ```
 
 Open `intake_features.csv`, `scores.csv`, and the new `sorted_ids.json` to show how examples move through the pipeline. Use a new output directory for every rehearsal. The demonstration does not need an attached radio.
+
+On Tori's current machine, the verified generated experiment is already saved under `results/rfml-generated-final-20261207/`. Its saved-model replay is under `results/rfml-generated-final-replay-20261207/`.
 
 For the receiver portion, use the previously saved capture. From the repository's activated Radioconda prompt:
 

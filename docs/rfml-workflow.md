@@ -32,6 +32,8 @@ python score_rfml.py --input results/radioml-final/demo-input.npz --model result
 
 The default scope is BPSK and QPSK at SNR labels 10, 12, 14, 16, and 18 dB, taking up to 200 examples per cell. That gives up to 2,000 examples. Confirm this choice with Percival. Override `--modulations`, `--snrs`, and `--limit-per-cell` on the preparation command to change the scope before evaluation.
 
+Here, clean means an unaltered example from the selected normal scope, including its existing noise and channel effects.
+
 The converter uses a restricted loader for the legacy NumPy pickle format and reads the archive member without extracting paths. Unexpected formats produce a clear error. The original file hash and dataset provenance are saved in the prepared data.
 
 ## Run the generated workflow demonstration now

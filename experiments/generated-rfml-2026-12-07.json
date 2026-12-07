@@ -1,0 +1,323 @@
+{
+  "source": {
+    "source_kind": "generated workflow demonstration",
+    "generator": "rectangular BPSK/QPSK, four samples per symbol, AWGN, phase and frequency variation",
+    "seed": 2026,
+    "sample_rate": "unspecified; frequencies expressed in cycles per sample",
+    "limitation": "Simplified generated examples; RadioML results must be measured separately."
+  },
+  "prepared_file_sha256": "366b2cef1fea4da5df8c877e88d03f637d3d492316925fecdf79cc6c5c08b577",
+  "git_commit": "9f255ba926f16228dc4975e83e0cc27061a98fe4",
+  "created_utc": "2026-12-07T22:43:43.374297+00:00",
+  "software": {
+    "python": "3.12.9",
+    "numpy": "2.2.3",
+    "sklearn": "1.9.1"
+  },
+  "selected_modulations": [
+    "BPSK",
+    "QPSK"
+  ],
+  "selected_snr_db": [
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "window_samples": 128,
+  "split_counts": {
+    "train": 1200,
+    "validation": 400,
+    "test": 400
+  },
+  "duplicates_removed": 0,
+  "split_iq_hashes_disjoint": true,
+  "features": [
+    "log_mean_power",
+    "envelope_cv",
+    "peak_to_mean_power",
+    "near_zero_fraction",
+    "envelope_kurtosis",
+    "dc_power_fraction",
+    "spectral_entropy",
+    "spectral_peak_fraction",
+    "phase_step_coherence",
+    "spectral_band_0",
+    "spectral_band_1",
+    "spectral_band_2",
+    "spectral_band_3",
+    "spectral_band_4",
+    "spectral_band_5",
+    "spectral_band_6",
+    "spectral_band_7"
+  ],
+  "seed": 42,
+  "estimator_parameters": {
+    "bootstrap": false,
+    "contamination": "auto",
+    "max_features": 1.0,
+    "max_samples": 256,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "feature_preprocessing": "Original power retained; per-example DC subtraction and Hann taper for FFT; eight spectral bands; no RMS normalization.",
+  "threshold_source": "normal validation examples only",
+  "target_validation_false_alarm_rate": 0.05,
+  "thresholds": {
+    "isolation_forest": 0.5350662472157023,
+    "statistical_baseline": 4.494877774953324
+  },
+  "injection_settings": {
+    "tone_amplitude_to_rms": 0.75,
+    "dropout_fraction": 0.25
+  },
+  "results": {
+    "isolation_forest": {
+      "overall": {
+        "tp": 499,
+        "fp": 11,
+        "fn": 301,
+        "tn": 389,
+        "precision": 0.9784313725490196,
+        "recall": 0.62375,
+        "f1": 0.7618320610687023,
+        "false_positive_rate": 0.0275
+      },
+      "scenarios": {
+        "normal": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 0,
+          "tn": 389,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "false_positive_rate": 0.0275
+        },
+        "tone_interference": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null
+        },
+        "partial_dropout": {
+          "tp": 99,
+          "fp": 0,
+          "fn": 301,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.2475,
+          "f1": 0.3967935871743487,
+          "false_positive_rate": null
+        }
+      },
+      "by_modulation": {
+        "BPSK": {
+          "tp": 248,
+          "fp": 7,
+          "fn": 152,
+          "tn": 193,
+          "precision": 0.9725490196078431,
+          "recall": 0.62,
+          "f1": 0.7572519083969466,
+          "false_positive_rate": 0.035
+        },
+        "QPSK": {
+          "tp": 251,
+          "fp": 4,
+          "fn": 149,
+          "tn": 196,
+          "precision": 0.984313725490196,
+          "recall": 0.6275,
+          "f1": 0.766412213740458,
+          "false_positive_rate": 0.02
+        }
+      },
+      "by_snr_db": {
+        "10": {
+          "tp": 121,
+          "fp": 4,
+          "fn": 39,
+          "tn": 76,
+          "precision": 0.968,
+          "recall": 0.75625,
+          "f1": 0.8491228070175438,
+          "false_positive_rate": 0.05
+        },
+        "12": {
+          "tp": 98,
+          "fp": 0,
+          "fn": 62,
+          "tn": 80,
+          "precision": 1.0,
+          "recall": 0.6125,
+          "f1": 0.7596899224806202,
+          "false_positive_rate": 0.0
+        },
+        "14": {
+          "tp": 99,
+          "fp": 5,
+          "fn": 61,
+          "tn": 75,
+          "precision": 0.9519230769230769,
+          "recall": 0.61875,
+          "f1": 0.75,
+          "false_positive_rate": 0.0625
+        },
+        "16": {
+          "tp": 93,
+          "fp": 2,
+          "fn": 67,
+          "tn": 78,
+          "precision": 0.9789473684210527,
+          "recall": 0.58125,
+          "f1": 0.7294117647058823,
+          "false_positive_rate": 0.025
+        },
+        "18": {
+          "tp": 88,
+          "fp": 0,
+          "fn": 72,
+          "tn": 80,
+          "precision": 1.0,
+          "recall": 0.55,
+          "f1": 0.7096774193548387,
+          "false_positive_rate": 0.0
+        }
+      }
+    },
+    "statistical_baseline": {
+      "overall": {
+        "tp": 800,
+        "fp": 17,
+        "fn": 0,
+        "tn": 383,
+        "precision": 0.9791921664626683,
+        "recall": 1.0,
+        "f1": 0.9894867037724181,
+        "false_positive_rate": 0.0425
+      },
+      "scenarios": {
+        "normal": {
+          "tp": 0,
+          "fp": 17,
+          "fn": 0,
+          "tn": 383,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "false_positive_rate": 0.0425
+        },
+        "tone_interference": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null
+        },
+        "partial_dropout": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null
+        }
+      },
+      "by_modulation": {
+        "BPSK": {
+          "tp": 400,
+          "fp": 11,
+          "fn": 0,
+          "tn": 189,
+          "precision": 0.9732360097323601,
+          "recall": 1.0,
+          "f1": 0.9864364981504316,
+          "false_positive_rate": 0.055
+        },
+        "QPSK": {
+          "tp": 400,
+          "fp": 6,
+          "fn": 0,
+          "tn": 194,
+          "precision": 0.9852216748768473,
+          "recall": 1.0,
+          "f1": 0.9925558312655087,
+          "false_positive_rate": 0.03
+        }
+      },
+      "by_snr_db": {
+        "10": {
+          "tp": 160,
+          "fp": 3,
+          "fn": 0,
+          "tn": 77,
+          "precision": 0.9815950920245399,
+          "recall": 1.0,
+          "f1": 0.9907120743034056,
+          "false_positive_rate": 0.0375
+        },
+        "12": {
+          "tp": 160,
+          "fp": 1,
+          "fn": 0,
+          "tn": 79,
+          "precision": 0.9937888198757764,
+          "recall": 1.0,
+          "f1": 0.9968847352024922,
+          "false_positive_rate": 0.0125
+        },
+        "14": {
+          "tp": 160,
+          "fp": 8,
+          "fn": 0,
+          "tn": 72,
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "false_positive_rate": 0.1
+        },
+        "16": {
+          "tp": 160,
+          "fp": 3,
+          "fn": 0,
+          "tn": 77,
+          "precision": 0.9815950920245399,
+          "recall": 1.0,
+          "f1": 0.9907120743034056,
+          "false_positive_rate": 0.0375
+        },
+        "18": {
+          "tp": 160,
+          "fp": 2,
+          "fn": 0,
+          "tn": 78,
+          "precision": 0.9876543209876543,
+          "recall": 1.0,
+          "f1": 0.9937888198757764,
+          "false_positive_rate": 0.025
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Controlled alterations measure deviation detection; attack intent is unverified.",
+    "The original dataset has no capture-session grouping here; only IDs and exact IQ duplicates are separated.",
+    "Clean and altered test variants share parents, so they are paired observations.",
+    "HackRF FM recordings require a matching baseline and a separate evaluation.",
+    "Test prevalence is artificial: two altered copies for each clean parent; precision depends on prevalence."
+  ]
+}
