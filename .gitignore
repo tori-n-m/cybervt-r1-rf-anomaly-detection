@@ -4,6 +4,8 @@ __pycache__/
 .env.*
 captures/
 results/
+datasets/
+*.joblib
 *.iq
 *.cs8
 *.cfile

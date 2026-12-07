@@ -2,11 +2,14 @@
 
 R1 studies whether a software-defined radio (SDR) and a signal analysis pipeline can flag unusual behavior on radio links used by industrial control systems. An alert should show what changed and when. A change in the signal alone does not establish why it happened.
 
-**Status:** HackRF One capture and file replay verified on Windows on November 24, 2026. IQ samples are pairs of numbers that represent the amplitude and phase of a signal over time. Keep the hardware setup receive-only.
+**Status:** HackRF capture/replay and statistical detector experiments are completed. The normal-only Isolation Forest workflow is implemented and validated with generated BPSK/QPSK data. The official RadioML evaluation is pending DeepSig download confirmation. See the RFML workflow and final demo runbook below.
 
 **First milestone:** Within two weeks of starting, show a normal signal and a simulated interference event on the same time and frequency displays, save the IQ, and have a teammate replay it from the written setup. If the radio arrives, also demonstrate one receive-only capture and replay.
 
 - [Run the laptop IQ demo](docs/laptop-demo.md)
+- [Run the RadioML and Isolation Forest workflow](docs/rfml-workflow.md)
+- [Prepare the five minute presentation and demo](docs/final-demo.md)
+- [Review the initial research evidence matrix](docs/research-evidence.md)
 - [Train and evaluate the threshold detector](docs/detector-experiment.md)
 - [Compare detectors across frequency bands](docs/frequency-coverage.md)
 - [Use the HackRF capture and replay workflow](docs/hardware-setup.md)
