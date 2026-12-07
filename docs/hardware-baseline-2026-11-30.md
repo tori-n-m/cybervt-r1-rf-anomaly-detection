@@ -25,4 +25,4 @@ python analyze_iq.py captures/fm-baseline-20261130T192642Z/test/run-01.iq --mode
 python multiband_detector.py score captures/fm-baseline-20261130T192642Z/test/run-01.iq --model results/fm-baseline-20261130T192642Z/multiband-model.json --out results/replayed-multiband-test
 ```
 
-The [saved experiment summary](../experiments/hardware-baseline-2026-11-30.json) records the source commit, settings, capture timestamps, hashes, and alert counts. Raw recordings stay local.
+The [saved experiment summary](../experiments/hardware-baseline-2026-11-30.json) records the source commit, settings, capture timestamps, hashes, and alert counts. Raw and converted recordings are archived through [Git LFS](../captures/README.md).

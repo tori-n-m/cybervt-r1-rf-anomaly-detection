@@ -1,0 +1,13 @@
+{
+  "format": "cf32_le",
+  "sample_rate_hz": 48000,
+  "sample_count": 144000,
+  "source": "synthetic",
+  "seed": 42,
+  "signal_hz": 3000,
+  "injected_interference": {
+    "start_s": 1,
+    "end_s": 2,
+    "frequency_hz": 9000
+  }
+}

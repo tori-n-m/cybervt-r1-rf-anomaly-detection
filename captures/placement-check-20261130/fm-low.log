@@ -1,0 +1,17 @@
+call hackrf_set_sample_rate(8000000 Hz/8.000 MHz)
+call hackrf_set_hw_sync_mode(0)
+call hackrf_set_freq(90000000 Hz/90.000 MHz)
+call hackrf_set_amp_enable(0)
+call hackrf_set_antenna_enable(0)
+samples_to_xfer 8000000/8Mio
+Stop with Ctrl-C
+16.0 MiB / 1.015 sec = 15.7 MiB/second, average power -42.7 dBfs
+ 0.3 MiB / 0.004 sec = 65.1 MiB/second, average power -42.6 dBfs
+
+Exiting...
+Total time: 1.01945 s
+hackrf_stop_rx() done
+hackrf_close() done
+hackrf_exit() done
+fclose() done
+exit

@@ -1,0 +1,810 @@
+{
+  "scope": "All capture IQ, raw sample files, metadata, and logs present on December 7 2026",
+  "files": 122,
+  "bytes": 1287249533,
+  "entries": [
+    {
+      "path": "captures/11/empty.iq",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "synthetic",
+      "metadata_byte_length_matches": false,
+      "empty": true,
+      "purpose": "deliberately empty rejection-test fixture"
+    },
+    {
+      "path": "captures/11/empty.json",
+      "bytes": 181,
+      "sha256": "3ce90bfc3a0addc08342b7b7dc6b190cac9bbf01c42b2eb64327755fb67bf13f",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/11/interference.iq",
+      "bytes": 1152000,
+      "sha256": "be36356e5daa3224151ead6136937b41cc9da12d636d13eb7a7cf5cc2dee9276",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/11/interference.json",
+      "bytes": 245,
+      "sha256": "6fad6a0369b6074070482604416efe077f357e07f124c271a049a02e683f6c61",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/11/normal.iq",
+      "bytes": 1152000,
+      "sha256": "9dd6d46cd2fc5e1bae3d96f6678e52e7f02437e7688f0e684cf457a3b4a261d6",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/11/normal.json",
+      "bytes": 181,
+      "sha256": "3ce90bfc3a0addc08342b7b7dc6b190cac9bbf01c42b2eb64327755fb67bf13f",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/42/interference.iq",
+      "bytes": 1152000,
+      "sha256": "2eccc1cd0c124cff4fff867bd602935f12b3952c52b954ff423cfc39c240e3c7",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/42/interference.json",
+      "bytes": 245,
+      "sha256": "d6b44d5a4b7793c1134a89fab549482014527e53fdb83036318c2d9cf8c24fec",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/42/normal.iq",
+      "bytes": 1152000,
+      "sha256": "c202fc3062d9f5d6103615ac687fcdb6647c60196fe77037ffedda646352669b",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/42/normal.json",
+      "bytes": 181,
+      "sha256": "7e6c9edbfc0516884a246d60a4c4f97105b02f1a42f746954523ef34c82c0b1a",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-01.cs8",
+      "bytes": 48000000,
+      "sha256": "d81eb4f5f6551060c5ac964d71eb514597df4e591a9e6e905adcdc69fb025821",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-01.iq",
+      "bytes": 6000000,
+      "sha256": "cf14b9f5072c36dcfecd8c099fd36eb225e2e5d6074c4a3b77afe52111d44188",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-01.json",
+      "bytes": 600,
+      "sha256": "ef64b52141449ac13d2d66a387a6bfb96baaaff2ccb6b17a815862e89f4497cb",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-01.log",
+      "bytes": 632,
+      "sha256": "f92b4cbe0c3684ac2f4976af2d4cc2e195a955c15e08bcfceb21fe0ebab5879a",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-02.cs8",
+      "bytes": 48000000,
+      "sha256": "97b9d74d25814cdac002e142f1ff447fab5444a9d9babfbc5ded28ecd71ecb0f",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-02.iq",
+      "bytes": 6000000,
+      "sha256": "2d09d14122075a2ddd1fd6a1437c9be86b17174a05826a5c630dea0e8bcfb3af",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-02.json",
+      "bytes": 600,
+      "sha256": "481abee34f946f348a380e27af2b5e0a7c245e450a9c903fc39c417cb83af357",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-02.log",
+      "bytes": 632,
+      "sha256": "68944318bf23dad42fcb115a9969adba73478fcead738c6c902e4d1fa6f7413f",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-03.cs8",
+      "bytes": 48000000,
+      "sha256": "5edd198fb49d451e7acebdb3a9befdad7aea9d0d211763b8f832e0196277005c",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-03.iq",
+      "bytes": 6000000,
+      "sha256": "d6fd8c3be079369cf10a39d12bd25c6daa2156555f6b3b8a5db0b2eb5b62bee0",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-03.json",
+      "bytes": 600,
+      "sha256": "b58f2ba393679d97804870ae82d9eec0160c5ac18b00586ac828f27474d56f8d",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-03.log",
+      "bytes": 632,
+      "sha256": "a47c432b35a0068f9efad5080a44b06faf6d876783d1f934f757f2e98d3d8738",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-04.cs8",
+      "bytes": 48000000,
+      "sha256": "0c21e5c9e49d5559e1f929132fccf8b0a62930a2585796925f9ab5598fcb0c7f",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-04.iq",
+      "bytes": 6000000,
+      "sha256": "37f9a86ce64f055b580078be0db7351fc07650150cab367106d5f7033ff56839",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-04.json",
+      "bytes": 600,
+      "sha256": "3635c993022645e953346834db8d0b325b0e669bb158ba28a0c4926c5e9d8880",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-04.log",
+      "bytes": 632,
+      "sha256": "8a7ccd27941668660acaf73e45492e42fc4f76d73d47242d288f3d638ff912fb",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-05.cs8",
+      "bytes": 48000000,
+      "sha256": "627ab79872f42ee543528db8057e66c4482318378a4ad9ca7170009ac0638efb",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-05.iq",
+      "bytes": 6000000,
+      "sha256": "335b4a7f05402033d17bb51ccf1265e030a361aaf6581db5552ab05d846bd96e",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-05.json",
+      "bytes": 600,
+      "sha256": "fc3dc9716969c5a8edb39e77997610b3bc714bfba9c357721c9e560f63fb0a5b",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/test/run-05.log",
+      "bytes": 632,
+      "sha256": "23bc37fda40d9fd95f64ae88467bdf8e93435d8d7bc0d85cc42b575c06459a7c",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-01.cs8",
+      "bytes": 48000000,
+      "sha256": "0fac22b4ddcaeb5e2de7e9821451c03ed1c9919d8e219dc889e8e195b627bd48",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-01.iq",
+      "bytes": 6000000,
+      "sha256": "82430b00b7e9f71c159a2f98481404a5039bceed1da051ce290d7a00ff7d8958",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-01.json",
+      "bytes": 600,
+      "sha256": "e559cb7192c3036e767ed22691275cfdb9adf2f4f9985a4f220c3371588db6f7",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-01.log",
+      "bytes": 632,
+      "sha256": "bdbf1ce55ddc1c1c3b3f398437bf35784bef107f9cb76416adfa09be7746af4c",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-02.cs8",
+      "bytes": 48000000,
+      "sha256": "5d839db88dbf73b8ae4fef664bc6c1a5c3622a5f46ab11b886dff54024bd7f57",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-02.iq",
+      "bytes": 6000000,
+      "sha256": "c34974a00d9c94400ab86934dbb008b59cf57f6f04fbf4c0f72f9453b1a1f47e",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-02.json",
+      "bytes": 600,
+      "sha256": "4f6b3b352fb32fa243350c2b9e10de90f0240925b01f222edc6bcce6795beb2f",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-02.log",
+      "bytes": 632,
+      "sha256": "7c391c1b2c5b715f4a3c03ce57f5b3fb4c12ce632efdda8aa2046318c5cf47a8",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-03.cs8",
+      "bytes": 48000000,
+      "sha256": "a2fdec5d40d3c296b2b9bea88645f3bd6cae93f408f0017411be3caf548b08e5",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-03.iq",
+      "bytes": 6000000,
+      "sha256": "b9980f720c8c229c675c121fada1cdad48343935bad27fc2e9b5fd1bbd55fa83",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-03.json",
+      "bytes": 600,
+      "sha256": "c94a61a8a84a78bbff7bacab948d114dace45280766427e796212e3c52451b7e",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-03.log",
+      "bytes": 632,
+      "sha256": "ad867e8166ba42c01bfab97824f4cfb4a4aed248b54e419ac9b15d79ddfe9de5",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-04.cs8",
+      "bytes": 48000000,
+      "sha256": "db6cecc7fe926e8320a8fba5cad80587e8ef2892dc9fe7721f4711acc0a2fe38",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-04.iq",
+      "bytes": 6000000,
+      "sha256": "4061b81551f3022a88d06c5c5aad29c86833617eaa90925095d41869133205aa",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-04.json",
+      "bytes": 600,
+      "sha256": "14b9a4d7c397a9a1332a0b3aa2bbbdb2d478f411203ff3a1811f49a2cdedfcdf",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-04.log",
+      "bytes": 632,
+      "sha256": "6cd91c2e401d47de00e8db30f00096c44a6f4b0e5e285b8d16f882481aa4e2ee",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-05.cs8",
+      "bytes": 48000000,
+      "sha256": "6dc5310ffa560ec2741a3d484063b0c2d61e9e709cf2f7d7bfd9114af18ec5c5",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-05.iq",
+      "bytes": 6000000,
+      "sha256": "8103282cd0386343ba36d22f006410e85009f82cb187a575518f8923a23885c4",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-05.json",
+      "bytes": 600,
+      "sha256": "8926a11f34b62e030b3466c58181d0591209134d36cf6b72cefe7bbbceadf39f",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192150Z/train/run-05.log",
+      "bytes": 632,
+      "sha256": "bd9c0876c3e81cfd4c2baca5345be0fe7a2e1cc00085f131acfe00eb16d576fc",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-01.cs8",
+      "bytes": 48000000,
+      "sha256": "ec0602678296d46bdc41486b3a2db8a2679ab669523ea14d31050de0355f5e98",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-01.iq",
+      "bytes": 6000000,
+      "sha256": "a01af92bd8ae45bf16a6b0ed58228c3de9bea3aa44d8a4dc7d7a5c262260d90f",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-01.json",
+      "bytes": 600,
+      "sha256": "2781f6aa74122796868713fad6338fd91704a7e3276fb04f7e43437cef959dd1",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-01.log",
+      "bytes": 632,
+      "sha256": "bd74b18e0aaaf94c02a9d1ae91f8ae8d5a7525204ccf223d46d073685222a078",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-02.cs8",
+      "bytes": 48000000,
+      "sha256": "8c0c3038e4ec8acfec321c6f8221c55d35c13d9ca479dc5e8246305be512e4a3",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-02.iq",
+      "bytes": 6000000,
+      "sha256": "94de3481193475282b0f741c5316d83d9e9fe9a2845cebedbefcb65ce4732ba2",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-02.json",
+      "bytes": 600,
+      "sha256": "5c26e1c79a6be01c959519900735b0456bf9a5e9b9cea706cef1dc05e9ce592e",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-02.log",
+      "bytes": 632,
+      "sha256": "d9ea7861f53dacee4b67594e1c6f7580196d1fb360b922d7e160f2eee4fac028",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-03.cs8",
+      "bytes": 48000000,
+      "sha256": "fcbb184b553563dce1693e6e64522d230b19f6b61d74a32708f7dcdafdeec974",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-03.iq",
+      "bytes": 6000000,
+      "sha256": "3de04e02b8c64154c42c6f80a8bd75ceca3550956b3539a6b3a4b23da357a04d",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-03.json",
+      "bytes": 605,
+      "sha256": "ffc858b47095994e5cba58954b962ed6c959af4b6b28d573890cfcbe8ad86a9f",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-03.log",
+      "bytes": 632,
+      "sha256": "92bd411a27bef2a53e54147be4c4c232c97d8b6e7ff26e38f339102dc5b593b4",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-04.cs8",
+      "bytes": 48000000,
+      "sha256": "802a38f80db8a6fcbf8663841da1adef804fe548d2eeaf7ace36f7a9b03e1f59",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-04.iq",
+      "bytes": 6000000,
+      "sha256": "3a9dafeaa9153d7bf731da45ee468a6bb1fb9a7e47998ad48c73ed697f9c9c3b",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-04.json",
+      "bytes": 600,
+      "sha256": "548013de4341403f66ea1ff0ce24d3314a6b6140e2756c30940d49f800c894c3",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-04.log",
+      "bytes": 632,
+      "sha256": "8811d3c057cdf3a47b513476c9a11c0c6aa8d08319057ebd1eefae7d8be81eaf",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-05.cs8",
+      "bytes": 48000000,
+      "sha256": "75d9dbff290323d2e9aff3a7933a1325c9bec7a28ef4c4c6a46a71e8b163520e",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-05.iq",
+      "bytes": 6000000,
+      "sha256": "36aca572436a58e18e5c03f37170e75f2231f42228e0064e101144cea2aeca74",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-05.json",
+      "bytes": 600,
+      "sha256": "0ae682265248738f9d41b57ca3dad7d1afc1ebeb575a620f4d79c588598cb984",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/test/run-05.log",
+      "bytes": 632,
+      "sha256": "8ebfc40ac29680b9858508564d7f2dbd5904acddb93b3bfab4051dc821a49a45",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-01.cs8",
+      "bytes": 48000000,
+      "sha256": "71c0ea840dea904fe4d88468f249975da9cc4f1c97aeac7cc02f7af2bd3735f9",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-01.iq",
+      "bytes": 6000000,
+      "sha256": "f0b79b797a086206fc9b1e64a64afe3ecbd7a6c5487d630c03c39cfc6e0ae7fa",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-01.json",
+      "bytes": 618,
+      "sha256": "55eec835a1c6dee8f4ac8112d393e08001dca91fc284f8fab8d29d83f42a40f3",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-01.log",
+      "bytes": 632,
+      "sha256": "b354dc8f86e7dc0d64a8ccb60f823d3003327716da3576fb1c33ed35671b9156",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-02.cs8",
+      "bytes": 48000000,
+      "sha256": "a14eca15d98ab76a49eaa79af7dad6be63a900073b78306f9c128671e511b408",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-02.iq",
+      "bytes": 6000000,
+      "sha256": "d86d4de09b3aa86add4533ac055d0071b4255bb210cb4e40686f295abce2c8e4",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-02.json",
+      "bytes": 600,
+      "sha256": "c61133deaa9c543b16f9cba6ad6ab9e8491c5aa4430edad3b764b6695f3f2055",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-02.log",
+      "bytes": 632,
+      "sha256": "65d4c4595d4de1b468909f3447053e5011b75900a5d549cfa662ae3ec009f913",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-03.cs8",
+      "bytes": 48000000,
+      "sha256": "d4af86a5692b8e31a125b672f175485af55a98a73b1cfc3463d16892723e7ae1",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-03.iq",
+      "bytes": 6000000,
+      "sha256": "69f87a9946b24405f65a97b49eb887b54226fd19479e7dcde621504a603fccb5",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-03.json",
+      "bytes": 600,
+      "sha256": "6ea4177bc626e74b6d9041c75feb98022878538bd69fb1ec54919bcf6130b794",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-03.log",
+      "bytes": 632,
+      "sha256": "1ab3f0210e58ba12835486455a0b0efb1dd3803e18c9e80dce235bd7c54c6066",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-04.cs8",
+      "bytes": 48000000,
+      "sha256": "107e00441114221e6a2f959a6edf7023bb1a81d16d49c77a126fe7ddd0d345b5",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-04.iq",
+      "bytes": 6000000,
+      "sha256": "f97a23d85cef59265571829763e4ee7a9da51f6b686eab3b62e3b4ff96a53b52",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-04.json",
+      "bytes": 600,
+      "sha256": "8e9e28d85279f163c7f3aa0bac205a6d7c99bae7336f5da83fa71319d6d15da5",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-04.log",
+      "bytes": 632,
+      "sha256": "ed96680c7470b33d356496a3feb2342682b42b2a8bd2b978e506018ec39dd9cc",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-05.cs8",
+      "bytes": 48000000,
+      "sha256": "2db3251e6fb76f47c2f170876326e8581a7dc943385d97c0ccfb0cfdcbd00e14",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-05.iq",
+      "bytes": 6000000,
+      "sha256": "6d433a03cec56ecafa2fde1484f730c1a02c944b85cafda8f04f7a3722be9925",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-05.json",
+      "bytes": 600,
+      "sha256": "ab216df54da203138e58014e1ad2e0e6123ceb2049094048382e35dae3297979",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/fm-baseline-20261130T192642Z/train/run-05.log",
+      "bytes": 632,
+      "sha256": "0a6fac6ea622bc7a7e98351aacd18680a1447c7c9e3fe1ff3a03273ac300c872",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/hackrf-first.cs8",
+      "bytes": 32000000,
+      "sha256": "5734eca28785892c4d99c06508a5820cb25bfd56c445aad4b39585560d136a66",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/hackrf-first.iq",
+      "bytes": 4000000,
+      "sha256": "6d9c8bdefec8beaffcdda026dcd21d9e6378c58eee4db984aa1b4d8d56438793",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/hackrf-first.json",
+      "bytes": 613,
+      "sha256": "c74c67a931e547631681272a23538dec45ef1ec403ac58943cb2f904079dc725",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/hackrf-first.log",
+      "bytes": 568,
+      "sha256": "bc40f44e27734b4ef0c84e43fdf839cf99dd95c905d7694714794a370cbbb6b4",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/hackrf-fm-987.cs8",
+      "bytes": 32000000,
+      "sha256": "1a799e59dd013b9d7d85ce6f8595b09236f2b10d0b3dccaccb97e370578664c1",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/hackrf-fm-987.iq",
+      "bytes": 4000000,
+      "sha256": "195e9ee918d46087e12a30e88cc15fb5efb10f74edf0144118fdbfa868cb2dec",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/hackrf-fm-987.json",
+      "bytes": 614,
+      "sha256": "f849c864fcaa1c87e3470e6f3340682357d2eab4d80360e74b6fd1a8e3cd5a7e",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/hackrf-fm-987.log",
+      "bytes": 567,
+      "sha256": "9d58d5238bbfdf2edbd231c5009382bc406e852964e7bb0e086635e422e121a9",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/hardware-setup-regression/interference.iq",
+      "bytes": 1152000,
+      "sha256": "2eccc1cd0c124cff4fff867bd602935f12b3952c52b954ff423cfc39c240e3c7",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/hardware-setup-regression/interference.json",
+      "bytes": 245,
+      "sha256": "d6b44d5a4b7793c1134a89fab549482014527e53fdb83036318c2d9cf8c24fec",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/hardware-setup-regression/normal.iq",
+      "bytes": 1152000,
+      "sha256": "c202fc3062d9f5d6103615ac687fcdb6647c60196fe77037ffedda646352669b",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/hardware-setup-regression/normal.json",
+      "bytes": 181,
+      "sha256": "7e6c9edbfc0516884a246d60a4c4f97105b02f1a42f746954523ef34c82c0b1a",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/interference.iq",
+      "bytes": 1152000,
+      "sha256": "2eccc1cd0c124cff4fff867bd602935f12b3952c52b954ff423cfc39c240e3c7",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/interference.json",
+      "bytes": 245,
+      "sha256": "d6b44d5a4b7793c1134a89fab549482014527e53fdb83036318c2d9cf8c24fec",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/normal.iq",
+      "bytes": 1152000,
+      "sha256": "c202fc3062d9f5d6103615ac687fcdb6647c60196fe77037ffedda646352669b",
+      "source": "synthetic",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/normal.json",
+      "bytes": 181,
+      "sha256": "7e6c9edbfc0516884a246d60a4c4f97105b02f1a42f746954523ef34c82c0b1a",
+      "source": "synthetic"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-907-higher-gain.cs8",
+      "bytes": 32000000,
+      "sha256": "1bb6a7733f6f2cfe45a46339329b627157d89e19580cfa4458c7e1f3bee85bb2",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-907-higher-gain.iq",
+      "bytes": 4000000,
+      "sha256": "ebb74363d029a022b0804f81c5409b843d5f13fece33b402d9ff4e1fb285d27f",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-907-higher-gain.json",
+      "bytes": 624,
+      "sha256": "38883ad80dff84c43825a0c31082879cf3e109890b9ff7b06bd086f8f1b91ffe",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-907-higher-gain.log",
+      "bytes": 566,
+      "sha256": "30be02105f9b37d0074f4977a8b3b55a7a82cb56ed182b38d44f28733366fb38",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-high.cs8",
+      "bytes": 16000000,
+      "sha256": "95734f4a217cf537d5cbf12866bfa7de2eaf45754e9bd83a8b56c6a3164361b7",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-high.iq",
+      "bytes": 2000000,
+      "sha256": "3189a94e998cda35f4c7deb0cb601f9110b5acaaf0529345518afae634a06228",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-high.json",
+      "bytes": 603,
+      "sha256": "1b56e6e4340878d7d987be682e02c38948db1ee964c60498270e3d29fed1db74",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-high.log",
+      "bytes": 500,
+      "sha256": "f1616c283c79be1ef8b6277a7ea4af6a46b7be9d752c219fb475c3f87d832266",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-low.cs8",
+      "bytes": 16000000,
+      "sha256": "7bac0f9bbcdf7147c6034dc4d69385a9c7d69b693a388431160845b80ab3414e",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-low.iq",
+      "bytes": 2000000,
+      "sha256": "af35287e903475ad895875fdcea2294e24d795b0c437b4937d961fc085a25a9b",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-low.json",
+      "bytes": 600,
+      "sha256": "0de34561706b10670f306ddfd3808822169806c115e2fff8cca04d72edfb7260",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/fm-low.log",
+      "bytes": 498,
+      "sha256": "c32fb6f38f606ed571f4776253fc7e105500428b8b90df7e2ba0efb4a441914c",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/run-01.cs8",
+      "bytes": 48000000,
+      "sha256": "eba676a60d059c4be65c7229825152fc4b01744546147992046abe014df3c71e",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/run-01.iq",
+      "bytes": 6000000,
+      "sha256": "364e7982f75a6dbad3b7e2ada3fc158b4b00a2dd10bcc911344bdae7e037ed45",
+      "source": "HackRF One receive-only",
+      "metadata_byte_length_matches": true,
+      "empty": false
+    },
+    {
+      "path": "captures/placement-check-20261130/run-01.json",
+      "bytes": 600,
+      "sha256": "5d4e49d4b01c73b6a43efc6398e002916b7791485dd9c7b85a5646f9c752f5e3",
+      "source": "HackRF One receive-only"
+    },
+    {
+      "path": "captures/placement-check-20261130/run-01.log",
+      "bytes": 632,
+      "sha256": "3e5dd1d2a0db183a8978de274b965696eae77a31600a585e073f20db427b6132",
+      "source": "HackRF One receive-only"
+    }
+  ]
+}

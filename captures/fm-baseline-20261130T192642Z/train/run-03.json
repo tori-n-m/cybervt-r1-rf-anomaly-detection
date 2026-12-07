@@ -1,0 +1,19 @@
+{
+  "format": "cf32_le",
+  "sample_rate_hz": 250000,
+  "sample_count": 750000,
+  "source": "HackRF One receive-only",
+  "center_frequency_hz": 90700000,
+  "capture_started_utc": "2026-11-30T19:26:57.228448+00:00",
+  "antenna": "ANT500",
+  "original_sample_rate_hz": 8000000,
+  "original_format": "interleaved signed int8",
+  "processing": "scale by 1/128, scipy.signal.resample_poly up=1 down=32",
+  "rx_lna_gain_db": 24,
+  "rx_vga_gain_db": 24,
+  "rf_amplifier": false,
+  "antenna_power": false,
+  "raw_file": "run-03.cs8",
+  "capture_log": "run-03.log",
+  "rail_fraction": 0.0
+}
