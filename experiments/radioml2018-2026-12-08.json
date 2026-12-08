@@ -1,0 +1,343 @@
+{
+  "source": {
+    "source_kind": "RadioML 2018.01A",
+    "dataset_page": "https://www.deepsig.ai/datasets/",
+    "source_file": "2018.01.OSC.0001_1024x2M.h5.tar.gz",
+    "source_sha256": "90725106c5fb08ad603d55ab22864eb0c80869f861a14e3c7835180957af8fd3",
+    "hdf5_file": "90725106c5fb08ad603d55ab22864eb0c80869f861a14e3c7835180957af8fd3.h5",
+    "license": "CC BY-NC-SA 4.0, per DeepSig dataset page",
+    "sample_rate": "unspecified; frequencies expressed in cycles per sample",
+    "class_labels": "Y column indices retained; modulation names require provider class metadata",
+    "selected_class_indices": [
+      0,
+      1
+    ],
+    "selected_cells": {
+      "class_00|10": 200,
+      "class_00|12": 200,
+      "class_00|14": 200,
+      "class_00|16": 200,
+      "class_00|18": 200,
+      "class_01|10": 200,
+      "class_01|12": 200,
+      "class_01|14": 200,
+      "class_01|16": 200,
+      "class_01|18": 200
+    },
+    "subset_seed": 2026
+  },
+  "prepared_file_sha256": "1c8527e65a723e85ea1bb244e3ae23f83256b9df78e3a46c4d988ab472d4c70e",
+  "git_commit": "5c97896aa70024bed5aadc1d05bfa0ba07e50d81",
+  "created_utc": "2026-12-08T04:02:56.457018+00:00",
+  "software": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1"
+  },
+  "selected_modulations": [
+    "class_00",
+    "class_01"
+  ],
+  "selected_snr_db": [
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "window_samples": 1024,
+  "split_counts": {
+    "train": 1200,
+    "validation": 400,
+    "test": 400
+  },
+  "duplicates_removed": 0,
+  "split_iq_hashes_disjoint": true,
+  "features": [
+    "log_mean_power",
+    "envelope_cv",
+    "peak_to_mean_power",
+    "near_zero_fraction",
+    "envelope_kurtosis",
+    "dc_power_fraction",
+    "spectral_entropy",
+    "spectral_peak_fraction",
+    "phase_step_coherence",
+    "spectral_band_0",
+    "spectral_band_1",
+    "spectral_band_2",
+    "spectral_band_3",
+    "spectral_band_4",
+    "spectral_band_5",
+    "spectral_band_6",
+    "spectral_band_7"
+  ],
+  "seed": 42,
+  "estimator_parameters": {
+    "bootstrap": false,
+    "contamination": "auto",
+    "max_features": 1.0,
+    "max_samples": 256,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "feature_preprocessing": "Original power retained; per-example DC subtraction and Hann taper for FFT; eight spectral bands; no RMS normalization.",
+  "threshold_source": "normal validation examples only",
+  "target_validation_false_alarm_rate": 0.05,
+  "thresholds": {
+    "isolation_forest": 0.5458489163854845,
+    "statistical_baseline": 4.495898477704154
+  },
+  "injection_settings": {
+    "tone_amplitude_to_rms": 0.75,
+    "dropout_fraction": 0.25
+  },
+  "results": {
+    "isolation_forest": {
+      "overall": {
+        "tp": 794,
+        "fp": 20,
+        "fn": 6,
+        "tn": 380,
+        "precision": 0.9754299754299754,
+        "recall": 0.9925,
+        "f1": 0.9838909541511772,
+        "false_positive_rate": 0.05
+      },
+      "scenarios": {
+        "normal": {
+          "tp": 0,
+          "fp": 20,
+          "fn": 0,
+          "tn": 380,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "false_positive_rate": 0.05
+        },
+        "tone_interference": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null
+        },
+        "partial_dropout": {
+          "tp": 394,
+          "fp": 0,
+          "fn": 6,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.985,
+          "f1": 0.9924433249370277,
+          "false_positive_rate": null
+        }
+      },
+      "by_modulation": {
+        "class_00": {
+          "tp": 397,
+          "fp": 1,
+          "fn": 3,
+          "tn": 199,
+          "precision": 0.9974874371859297,
+          "recall": 0.9925,
+          "f1": 0.9949874686716792,
+          "false_positive_rate": 0.005
+        },
+        "class_01": {
+          "tp": 397,
+          "fp": 19,
+          "fn": 3,
+          "tn": 181,
+          "precision": 0.9543269230769231,
+          "recall": 0.9925,
+          "f1": 0.9730392156862745,
+          "false_positive_rate": 0.095
+        }
+      },
+      "by_snr_db": {
+        "10": {
+          "tp": 160,
+          "fp": 20,
+          "fn": 0,
+          "tn": 60,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "false_positive_rate": 0.25
+        },
+        "12": {
+          "tp": 159,
+          "fp": 0,
+          "fn": 1,
+          "tn": 80,
+          "precision": 1.0,
+          "recall": 0.99375,
+          "f1": 0.9968652037617555,
+          "false_positive_rate": 0.0
+        },
+        "14": {
+          "tp": 160,
+          "fp": 0,
+          "fn": 0,
+          "tn": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "16": {
+          "tp": 159,
+          "fp": 0,
+          "fn": 1,
+          "tn": 80,
+          "precision": 1.0,
+          "recall": 0.99375,
+          "f1": 0.9968652037617555,
+          "false_positive_rate": 0.0
+        },
+        "18": {
+          "tp": 156,
+          "fp": 0,
+          "fn": 4,
+          "tn": 80,
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1": 0.9873417721518988,
+          "false_positive_rate": 0.0
+        }
+      }
+    },
+    "statistical_baseline": {
+      "overall": {
+        "tp": 800,
+        "fp": 17,
+        "fn": 0,
+        "tn": 383,
+        "precision": 0.9791921664626683,
+        "recall": 1.0,
+        "f1": 0.9894867037724181,
+        "false_positive_rate": 0.0425
+      },
+      "scenarios": {
+        "normal": {
+          "tp": 0,
+          "fp": 17,
+          "fn": 0,
+          "tn": 383,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "false_positive_rate": 0.0425
+        },
+        "tone_interference": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null
+        },
+        "partial_dropout": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null
+        }
+      },
+      "by_modulation": {
+        "class_00": {
+          "tp": 400,
+          "fp": 11,
+          "fn": 0,
+          "tn": 189,
+          "precision": 0.9732360097323601,
+          "recall": 1.0,
+          "f1": 0.9864364981504316,
+          "false_positive_rate": 0.055
+        },
+        "class_01": {
+          "tp": 400,
+          "fp": 6,
+          "fn": 0,
+          "tn": 194,
+          "precision": 0.9852216748768473,
+          "recall": 1.0,
+          "f1": 0.9925558312655087,
+          "false_positive_rate": 0.03
+        }
+      },
+      "by_snr_db": {
+        "10": {
+          "tp": 160,
+          "fp": 4,
+          "fn": 0,
+          "tn": 76,
+          "precision": 0.975609756097561,
+          "recall": 1.0,
+          "f1": 0.9876543209876543,
+          "false_positive_rate": 0.05
+        },
+        "12": {
+          "tp": 160,
+          "fp": 0,
+          "fn": 0,
+          "tn": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0
+        },
+        "14": {
+          "tp": 160,
+          "fp": 1,
+          "fn": 0,
+          "tn": 79,
+          "precision": 0.9937888198757764,
+          "recall": 1.0,
+          "f1": 0.9968847352024922,
+          "false_positive_rate": 0.0125
+        },
+        "16": {
+          "tp": 160,
+          "fp": 4,
+          "fn": 0,
+          "tn": 76,
+          "precision": 0.975609756097561,
+          "recall": 1.0,
+          "f1": 0.9876543209876543,
+          "false_positive_rate": 0.05
+        },
+        "18": {
+          "tp": 160,
+          "fp": 8,
+          "fn": 0,
+          "tn": 72,
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "false_positive_rate": 0.1
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Controlled alterations measure deviation detection; attack intent is unverified.",
+    "The original dataset has no capture-session grouping here; only IDs and exact IQ duplicates are separated.",
+    "Clean and altered test variants share parents, so they are paired observations.",
+    "HackRF FM recordings require a matching baseline and a separate evaluation.",
+    "Test prevalence is artificial: two altered copies for each clean parent; precision depends on prevalence."
+  ]
+}

@@ -1,6 +1,6 @@
 # RadioML 2018 dataset preparation
 
-Chrome's selected download is `2018.01.OSC.0001_1024x2M.h5.tar.gz`, an approximately 18 GB archive. The loader for this release is `radioml_2018.py`. Its support has been checked with HDF5 format fixtures; evaluation on the official file remains pending download completion.
+The DeepSig download is `2018.01.OSC.0001_1024x2M.h5.tar.gz`, an approximately 18 GB archive. The loader for this release is `radioml_2018.py`. The [December 8 experiment](../experiments/radioml2018-2026-12-08.json) completed preparation, training, evaluation, and saved-model replay using the official archive and the provisional class indices 0 and 1.
 
 Use the [DeepSig dataset page](https://www.deepsig.ai/datasets/) to request a new download link if authorization expires. Keep the completed archive under the ignored `datasets/` directory or pass its local path to the loader.
 
@@ -38,9 +38,8 @@ The existing normal training, validation calibration, controlled alterations, sc
 
 The 2018 workflow preserves the same train/validation/test procedure and explicit data provenance. Sampling frequency remains unspecified in the adapter, so spectral plots use cycles per sample. Official-dataset results and generated-data results must be identified by source.
 
-## Current remaining steps
+## December 8 results
 
-1. Complete the archive download and resolve access to its class metadata.
-2. Confirm the two normal class indices and their modulation names.
-3. Prepare the selected subset and train the models.
-4. Review metrics and failure cases, then update the presentation with these measured outcomes.
+The subset contained 2,000 clips. There were 200 clips per class/SNR cell across the two classes and five SNR levels. Both detectors flagged all 400 tone injections. The Isolation Forest flagged 394 of 400 partial dropouts and 20 of 400 clean clips. The statistical baseline flagged all 400 partial dropouts and 17 of 400 clean clips. All nine replay scores and flags matched their rows in the held-out evaluation.
+
+The run uses the numeric class labels `class_00` and `class_01`. Confirm the modulation mapping with the provider's class metadata before assigning modulation names to these results.
