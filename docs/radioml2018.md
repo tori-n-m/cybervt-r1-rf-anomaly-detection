@@ -2,7 +2,7 @@
 
 Chrome's selected download is `2018.01.OSC.0001_1024x2M.h5.tar.gz`, an approximately 18 GB archive. The loader for this release is `radioml_2018.py`. Its support has been checked with HDF5 format fixtures; evaluation on the official file remains pending download completion.
 
-At the latest December 7 check, Chrome showed 10.8 GB of 18.0 GB, 59%, and 0 B/s. A pause/resume attempt returned the download to active status, with no observed byte progress afterward. The companion `.h5.json` downloads showed “Needs authorization.”
+Use the [DeepSig dataset page](https://www.deepsig.ai/datasets/) to request a new download link if authorization expires. Keep the completed archive under the ignored `datasets/` directory or pass its local path to the loader.
 
 ## Prepare a subset
 
@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 Once the archive has completed, use its actual finished path. This example uses the first two numeric class columns as a provisional selection:
 
 ```bat
-python radioml_2018.py --source "C:\Users\Torin\Downloads\2018.01.OSC.0001_1024x2M.h5.tar.gz" --class-indices 0 1 --out datasets/radioml2018-selected.npz
+python radioml_2018.py --source datasets/2018.01.OSC.0001_1024x2M.h5.tar.gz --class-indices 0 1 --out datasets/radioml2018-selected.npz
 python run_rfml.py --data datasets/radioml2018-selected.npz --out results/radioml2018-final
 python score_rfml.py --input results/radioml2018-final/demo-input.npz --model results/radioml2018-final/model.joblib --out results/radioml2018-replay
 ```
@@ -28,7 +28,7 @@ Default SNR labels are 10, 12, 14, 16, and 18 dB, with up to 200 examples per cl
 
 For a `.tar.gz` input, the script streams the regular HDF5 member into `datasets/radioml2018-cache/`. It uses a fixed hash-based output name and avoids extracting archive-supplied paths. Keep enough disk space for both the original archive and its uncompressed HDF5 member.
 
-A completed cache record stores the archive hash and extracted byte count so later preparation runs can reuse the HDF5 file. You can also pass a completed `.h5` or `.hdf5` file directly to skip extraction. A `.crdownload` file is rejected.
+The loader requires one regular HDF5 member and verifies the gzip checksum before marking the extraction complete. The cache record stores the archive hash and extracted byte count for reuse. An interrupted extraction can be retried with the same cache directory. Existing cache entries created before checksum verification are rebuilt on first use. You can also pass a completed `.h5` or `.hdf5` file directly to skip extraction. A `.crdownload` file is rejected.
 
 The HDF5 reader expects `X` with shape examples × 1024 × 2, `Y` with one-hot class labels, and `Z` with SNR labels. It scans labels in blocks, reproducibly selects row indices, and loads only the selected IQ rows into memory. The full HDF5 dataset stays on disk.
 
