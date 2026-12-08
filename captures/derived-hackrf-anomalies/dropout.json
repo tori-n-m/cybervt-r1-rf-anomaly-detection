@@ -1,0 +1,36 @@
+{
+  "format": "cf32_le",
+  "sample_rate_hz": 250000,
+  "sample_count": 750000,
+  "source": "HackRF recording with synthetic alteration",
+  "center_frequency_hz": 90700000,
+  "capture_started_utc": "2026-11-30T19:27:43.005702+00:00",
+  "antenna": "ANT500",
+  "original_sample_rate_hz": 8000000,
+  "original_format": "interleaved signed int8",
+  "processing": "scale by 1/128, scipy.signal.resample_poly up=1 down=32; file-only synthetic alteration",
+  "rx_lna_gain_db": 24,
+  "rx_vga_gain_db": 24,
+  "rf_amplifier": false,
+  "antenna_power": false,
+  "raw_file": null,
+  "capture_log": null,
+  "rail_fraction": null,
+  "parent": {
+    "path": "captures/fm-baseline-20261130T192642Z/test/run-01.iq",
+    "iq_sha256": "a01af92bd8ae45bf16a6b0ed58228c3de9bea3aa44d8a4dc7d7a5c262260d90f",
+    "metadata_sha256": "2781f6aa74122796868713fad6338fd91704a7e3276fb04f7e43437cef959dd1",
+    "sample_rate_hz": 250000,
+    "sample_count": 750000,
+    "center_frequency_hz": 90700000
+  },
+  "scenario": "dropout",
+  "alteration": {
+    "start_sample": 250000,
+    "stop_sample_exclusive": 500000,
+    "start_seconds": 1.0,
+    "stop_seconds": 2.0,
+    "replacement": "complex zero"
+  },
+  "rail_fraction_note": "Original ADC rail fraction does not describe altered samples."
+}
