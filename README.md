@@ -2,7 +2,7 @@
 
 R1 studies whether a software-defined radio (SDR) and a signal analysis pipeline can flag unusual behavior on radio links used by industrial control systems. An alert should show what changed and when. A change in the signal alone does not establish why it happened.
 
-**Status:** HackRF capture/replay and statistical detector experiments are completed. The normal-only Isolation Forest workflow is implemented and validated with generated BPSK/QPSK data. The official RadioML evaluation is pending DeepSig download confirmation. See the RFML workflow and final demo runbook below.
+**Status:** HackRF capture/replay and labeled recording alterations are completed. The RadioML 2018 OOK/4ASK experiment and saved-model replay have been independently reproduced from the published subset. Isolation Forest detected 794/800 controlled alterations with 20/400 clean false alarms; the statistical baseline detected 800/800 with 17/400 false alarms. FM-specific model evaluation and industrial validation remain future work. See the final demo runbook below.
 
 **First milestone:** Within two weeks of starting, show a normal signal and a simulated interference event on the same time and frequency displays, save the IQ, and have a teammate replay it from the written setup. If the radio arrives, also demonstrate one receive-only capture and replay.
 

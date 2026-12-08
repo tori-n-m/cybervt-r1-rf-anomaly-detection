@@ -6,20 +6,21 @@ This runbook follows the meeting decisions supplied on December 7. The goal is t
 
 | Time | Slide or demonstration | What to explain |
 | --- | --- | --- |
-| 0:00–0:35 | Research objective | R1 studies deviations in RF behavior, with industrial links as the intended application. |
-| 0:35–1:10 | Testbed and data paths | Show HackRF → IQ file and metadata → processing. Then show the prepared dataset → feature table → model path. |
-| 1:10–1:50 | Baseline and model | Define normal signal types and conditions, explain the clean training/validation/test split, and describe Isolation Forest and the statistical comparison. |
-| 1:50–2:35 | Evaluation | Show the selected dataset's actual results and one successful and one missed example. State the source family explicitly. |
-| 2:35–4:20 | Demo | Load saved IQ or replay the receiver capture, open the feature table, score the held-out demo input, and show the review/baseline-like groups. |
-| 4:20–5:00 | Limits and continuation | Explain normal variation, the dataset scope, pending industrial validation, and handoff needs. |
+| 0:00–0:15 | Title | Introduce CyberVT R1 and the research topic. |
+| 0:15–0:40 | Research objective | Detect departures from normal RF behavior, with industrial links as the intended application. |
+| 0:40–1:05 | Testbed and data paths | Distinguish the HackRF FM recording demo from the RadioML model evaluation. |
+| 1:05–1:40 | Baseline and model | Explain normal-only fitting, separate validation, held-out testing, and the statistical comparison. |
+| 1:40–2:15 | Evaluation | Present reproduced RadioML results and false alarms at low SNR. |
+| 2:15–4:15 | Demo | Replay original and altered HackRF files, then score held-out RadioML examples and show review IDs. |
+| 4:15–5:00 | Limits and continuation | Explain the FM-specific and industrial evaluations still needed. |
 
 Reserve 5–10 minutes for Q&A if that format is confirmed.
 
 ## Current evidence status
 
-The receiver capture, replay, and earlier statistical experiments are completed and documented. The new Isolation Forest workflow is implemented and exercised on generated BPSK/QPSK examples. The official RadioML run remains pending the DeepSig download and email confirmation. Until that run is complete, label its slide as a generated workflow demonstration.
+Receiver capture/replay and three labeled HackRF alterations are complete. The RadioML 2018 experiment uses OOK and 4ASK, 10–18 dB SNR, and 1,024 samples per clip. The prepared subset, supporting records and plots are published. Independent retraining on Tori's machine reproduced the metrics, splits, alteration settings, all 1,200 evaluation flags, and all nine replay flags. Score differences were at most 3.5e-13. The full original archive extraction was not independently repeated.
 
-The generated demonstration is a development result, with these settings fixed before scoring the test examples:
+The final presentation reports the RadioML experiment, with these settings fixed before scoring test examples:
 
 | Measure | Isolation Forest | Statistical feature baseline |
 | --- | --- | --- |
@@ -27,39 +28,47 @@ The generated demonstration is a development result, with these settings fixed b
 | Normal validation examples | 400 | Same 400 |
 | Clean test examples | 400 | Same 400 |
 | Altered test examples | 800 | Same 800 |
-| Alterations detected | 499 of 800 | 800 of 800 |
-| Normal test examples flagged | 11 of 400 | 17 of 400 |
-| Recall | 62.375% | 100.00% |
-| Precision | 97.84% | 97.92% |
-| F1 | 0.762 | 0.989 |
+| Alterations detected | 794 of 800 | 800 of 800 |
+| Normal test examples flagged | 20 of 400 | 17 of 400 |
+| Recall | 99.25% | 100.00% |
+| Clean false alarm rate | 5.00% | 4.25% |
+| Precision | 97.54% | 97.92% |
+| F1 | 0.984 | 0.989 |
 
-These numbers describe the simplified generated signals. Carry out the official RadioML evaluation and report its own outcomes when data access is available. The statistical comparison uses the same 17 features and normal validation procedure as the Isolation Forest.
+Isolation Forest found 400/400 tones and 394/400 dropouts. All its clean false alarms occurred at 10 dB SNR: 20/80 clean clips (25%). The statistical comparison uses the same 17 features and normal validation procedure. The artificial test prevalence and paired altered copies limit how precision should be interpreted.
 
-The [generated experiment record](../experiments/generated-rfml-2026-12-07.json) contains the source commit, versions, partitions, parameters, and metrics by modulation and SNR.
+The [RadioML experiment record](../experiments/radioml2018-2026-12-08.json) contains provenance, class-mapping references, versions, settings and subgroup metrics. Its [supporting artifacts](../experiments/radioml2018-2026-12-08/) include scores, splits, injection settings, plots and replay output. The earlier generated experiment remains development history and must not be confused with these results.
 
 ## Demo commands
 
-Prepare and train the dataset using [the RFML workflow](rfml-workflow.md). For the live terminal portion, score the saved held-out demo input:
+Use an activated Radioconda prompt at repository root. On a fresh checkout retrieve the LFS recordings with `git lfs pull`. The 2,000-clip prepared subset is already tracked. If the local model directory does not exist, train it before presenting:
 
 ```bat
-python score_rfml.py --input results/generated-ml/demo-input.npz --model results/generated-ml/model.joblib --out results/presentation-replay
+python run_rfml.py --data datasets/radioml2018-selected.npz --out results/radioml2018-independent-rerun
 ```
 
-Open `intake_features.csv`, `scores.csv`, and the new `sorted_ids.json` to show how examples move through the pipeline. Use a new output directory for every rehearsal. The demonstration does not need an attached radio.
+For the live terminal portion:
 
-On Tori's current machine, the verified generated experiment is already saved under `results/rfml-generated-final-20261207/`. Its saved-model replay is under `results/rfml-generated-final-replay-20261207/`.
+```bat
+python score_rfml.py --input results/radioml2018-independent-rerun/demo-input.npz --model results/radioml2018-independent-rerun/model.joblib --out results/presentation-radioml-replay-01
+```
+
+Show the new `scores.csv` and `sorted_ids.json`: each model sends six altered examples for review and three clean examples to baseline-like. Use a new output directory for every rehearsal. On Tori's machine the trained model and demo input already exist in `results/radioml2018-independent-rerun/`, and the verified replay is in `results/radioml2018-independent-replay/`. The demonstration does not need an attached radio. Saved backup scores are also committed under the experiment's `replay/` folder.
 
 For the receiver portion, use the previously saved capture. From the repository's activated Radioconda prompt:
 
 ```bat
 python replay_gnuradio.py captures/fm-baseline-20261130T192642Z/test/run-01.iq
+python replay_gnuradio.py captures/derived-hackrf-anomalies/tone_interference.iq
 ```
 
-Explain the saved sample rate, center frequency, and gains. A short new receive-only capture can be included if the radio is connected and the setup has been rehearsed. Keep the ML dataset evaluation and FM capture results identified by source. The recorded FM signal requires a matching normal baseline for an ML assessment.
+Run the two replay commands separately, closing the first viewer before the second. Explain 90.7 MHz center frequency, 250 ksample/s converted IQ and gains 24/24. The tone alters only seconds [1,2) at +80 kHz and 0.75 times original interval RMS. The chart on the demo slide compares measured 0.1-second mean power. Frequency-shift and dropout examples are also available; see [HackRF alteration instructions](hackrf-alterations.md). Use the saved chart as backup if opening viewers takes too long.
+
+The HackRF examples demonstrate intake, controlled modification, labels and replay. They have **not** been used to establish FM model detection performance. RadioML model metrics apply to the separate OOK/4ASK experiment. Evaluating FM needs a matching normal baseline and independent recording partitions.
 
 ## Questions to settle with Percival
 
-1. Is RadioML 2016.10A with BPSK/QPSK at 10–18 dB an acceptable starting scope?
+1. Does the completed RadioML 2018 OOK/4ASK evaluation at 10–18 dB satisfy this semester's dataset scope?
 2. Are an added tone and a partial dropout appropriate controlled anomaly scenarios?
 3. Should the final model also evaluate HackRF captures, and which waveform should match the dataset?
 4. Does the saved GNU Radio replay flowgraph satisfy the required SDR demonstration, or is a new live capture required?
@@ -79,4 +88,4 @@ Prepare a handoff listing the exact dataset release, selected classes and SNRs, 
 
 **Why keep the statistical comparison?** It measures whether the ML method improves on a simpler method under the same features, partitions, and evaluation conditions.
 
-**What remains unvalidated?** Performance on an industrial waveform, specific attack attribution, capture-session generalization, and the official RadioML results while access is pending.
+**What remains unvalidated?** FM-specific model performance, industrial waveforms, specific attack attribution and capture-session generalization. Reproducing this subset experiment does not establish those capabilities.
