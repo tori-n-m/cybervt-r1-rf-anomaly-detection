@@ -1,6 +1,9 @@
 """Format-fixture checks for the 2018 HDF5 adapter, without claiming dataset results."""
 
 import io
+import json
+import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -73,6 +76,29 @@ class RadioML2018Checks(unittest.TestCase):
         self.assertEqual(len(list((self.root / "cache").glob("*.h5"))), 1)
         self.assertFalse((self.root / "outside.h5").exists())
 
+        marker, = (self.root / "cache").glob("*.json")
+        marker.unlink()
+        recovered = prepare(self.options(packed, "recovered.npz"))
+        np.testing.assert_array_equal(first["iq"], recovered["iq"])
+        self.assertTrue(marker.is_file())
+
+    def test_incomplete_or_ambiguous_archive_is_not_cached(self):
+        source, _ = self.make_fixture()
+        packed = self.root / "fixture.tar.gz"
+        with tarfile.open(packed, "w:gz") as archive:
+            archive.add(source, arcname="a.h5")
+        packed.write_bytes(packed.read_bytes()[:-8])
+        with self.assertRaises(EOFError):
+            prepare(self.options(packed))
+        self.assertEqual(list((self.root / "cache").iterdir()), [])
+
+        with tarfile.open(packed, "w:gz") as archive:
+            archive.add(source, arcname="a.h5")
+            archive.add(source, arcname="b.h5")
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            prepare(self.options(packed))
+        self.assertEqual(list((self.root / "cache").iterdir()), [])
+
     def test_incomplete_download_and_invalid_labels_are_rejected(self):
         source, _ = self.make_fixture()
         incomplete = self.root / "Unconfirmed.crdownload"
@@ -84,6 +110,30 @@ class RadioML2018Checks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one-hot"):
             prepare(self.options(source))
         self.assertFalse((self.root / "selected.npz").exists())
+
+    def test_preparation_training_and_replay_commands(self):
+        source, _ = self.make_fixture()
+        packed = self.root / "workflow-fixture.tar.gz"
+        with tarfile.open(packed, "w:gz") as archive:
+            archive.add(source, arcname="fixture.h5")
+        prepared = self.root / "prepared.npz"
+        experiment = self.root / "experiment"
+        replay = self.root / "replay"
+        commands = (
+            ("radioml_2018.py", "--source", packed, "--out", prepared, "--cache-directory",
+             self.root / "cache", "--class-indices", "0", "1", "--snrs", "10", "--limit-per-cell", "20"),
+            ("run_rfml.py", "--data", prepared, "--out", experiment),
+            ("score_rfml.py", "--input", experiment / "demo-input.npz", "--model",
+             experiment / "model.joblib", "--out", replay),
+        )
+        for script, *args in commands:
+            result = subprocess.run([sys.executable, str(self.workspace / script), *map(str, args)],
+                                    cwd=self.workspace, capture_output=True, text=True, timeout=60)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+        summary = json.loads((experiment / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["source"]["source_kind"], "RadioML 2018.01A")
+        self.assertTrue((replay / "scores.csv").is_file())
 
 
 if __name__ == "__main__":

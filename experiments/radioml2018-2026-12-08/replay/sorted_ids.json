@@ -1,0 +1,32 @@
+{
+  "isolation_forest": {
+    "review": [
+      "radioml2018|row-62709|tone_interference",
+      "radioml2018|row-64799|tone_interference",
+      "radioml2018|row-61903|tone_interference",
+      "radioml2018|row-62709|partial_dropout",
+      "radioml2018|row-64799|partial_dropout",
+      "radioml2018|row-61903|partial_dropout"
+    ],
+    "baseline_like": [
+      "radioml2018|row-62709|normal",
+      "radioml2018|row-64799|normal",
+      "radioml2018|row-61903|normal"
+    ]
+  },
+  "statistical_baseline": {
+    "review": [
+      "radioml2018|row-62709|tone_interference",
+      "radioml2018|row-64799|tone_interference",
+      "radioml2018|row-61903|tone_interference",
+      "radioml2018|row-62709|partial_dropout",
+      "radioml2018|row-64799|partial_dropout",
+      "radioml2018|row-61903|partial_dropout"
+    ],
+    "baseline_like": [
+      "radioml2018|row-62709|normal",
+      "radioml2018|row-64799|normal",
+      "radioml2018|row-61903|normal"
+    ]
+  }
+}
