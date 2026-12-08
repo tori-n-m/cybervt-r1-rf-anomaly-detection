@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "purpose": "controlled file-only signal anomalies",
+  "claim": "Synthetic alterations of recorded FM; malicious intent and detector performance unverified.",
+  "source": {
+    "path": "captures/fm-baseline-20261130T192642Z/test/run-01.iq",
+    "iq_sha256": "a01af92bd8ae45bf16a6b0ed58228c3de9bea3aa44d8a4dc7d7a5c262260d90f",
+    "metadata_sha256": "2781f6aa74122796868713fad6338fd91704a7e3276fb04f7e43437cef959dd1",
+    "sample_rate_hz": 250000,
+    "sample_count": 750000,
+    "center_frequency_hz": 90700000
+  },
+  "seed": 42,
+  "variants": [
+    {
+      "scenario": "tone_interference",
+      "iq_file": "tone_interference.iq",
+      "iq_sha256": "3ea9502f3c57caf0a2a07518720ca75c74da7f69c8e99631088ac9698373ab09",
+      "metadata_sha256": "5f09172831915d8894729aec22c8b28e4fe15e0c4b04dfa59530f83367e4adbf",
+      "parameters": {
+        "start_sample": 250000,
+        "stop_sample_exclusive": 500000,
+        "start_seconds": 1.0,
+        "stop_seconds": 2.0,
+        "offset_hz": 80000,
+        "amplitude_to_event_rms": 0.75,
+        "phase_rad": 1.721316619099806
+      },
+      "changed_sample_count": 250000,
+      "altered_windows": 10,
+      "total_windows": 30,
+      "outside_event_identical": true,
+      "round_trip_verified": true
+    },
+    {
+      "scenario": "frequency_shift",
+      "iq_file": "frequency_shift.iq",
+      "iq_sha256": "0dd9f148e9d8ec2d53210e0d37b7f8e6a67caaaf04e091a6b40913596686d9d8",
+      "metadata_sha256": "91274c5fe3043a16e09abc38569db9c608249f24390800936fbe6fefa4d27ca8",
+      "parameters": {
+        "start_sample": 250000,
+        "stop_sample_exclusive": 500000,
+        "start_seconds": 1.0,
+        "stop_seconds": 2.0,
+        "offset_hz": 20000,
+        "spectral_wrap": "Discrete-time frequency translation wraps at Nyquist; no filtering applied."
+      },
+      "changed_sample_count": 240003,
+      "altered_windows": 10,
+      "total_windows": 30,
+      "outside_event_identical": true,
+      "round_trip_verified": true
+    },
+    {
+      "scenario": "dropout",
+      "iq_file": "dropout.iq",
+      "iq_sha256": "f713e34fe44281939795629fa6997355589906c848083bad01893c97632966ff",
+      "metadata_sha256": "ceda14ebd417af61a3b83b84c739e1d9fd7a5b2fe25f1acc5707de82f94dfe55",
+      "parameters": {
+        "start_sample": 250000,
+        "stop_sample_exclusive": 500000,
+        "start_seconds": 1.0,
+        "stop_seconds": 2.0,
+        "replacement": "complex zero"
+      },
+      "changed_sample_count": 250000,
+      "altered_windows": 10,
+      "total_windows": 30,
+      "outside_event_identical": true,
+      "round_trip_verified": true
+    }
+  ]
+}
