@@ -1,0 +1,46 @@
+# RadioML 2018 dataset preparation
+
+Chrome's selected download is `2018.01.OSC.0001_1024x2M.h5.tar.gz`, an approximately 18 GB archive. The loader for this release is `radioml_2018.py`. Its support has been checked with HDF5 format fixtures; evaluation on the official file remains pending download completion.
+
+At the latest December 7 check, Chrome showed 10.8 GB of 18.0 GB, 59%, and 0 B/s. A pause/resume attempt returned the download to active status, with no observed byte progress afterward. The companion `.h5.json` downloads showed “Needs authorization.”
+
+## Prepare a subset
+
+Open `start_r1.cmd` and install current dependencies:
+
+```bat
+python -m pip install -r requirements.txt
+```
+
+Once the archive has completed, use its actual finished path. This example uses the first two numeric class columns as a provisional selection:
+
+```bat
+python radioml_2018.py --source "C:\Users\Torin\Downloads\2018.01.OSC.0001_1024x2M.h5.tar.gz" --class-indices 0 1 --out datasets/radioml2018-selected.npz
+python run_rfml.py --data datasets/radioml2018-selected.npz --out results/radioml2018-final
+python score_rfml.py --input results/radioml2018-final/demo-input.npz --model results/radioml2018-final/model.joblib --out results/radioml2018-replay
+```
+
+Replace the numeric classes with the two classes agreed by the team. The adapter names examples `class_00`, `class_01`, and so on, corresponding to zero-based columns of `Y`. Identify their modulation names using the provider's class metadata before labeling presentation results. The adapter preserves numeric identities while that mapping is pending.
+
+Default SNR labels are 10, 12, 14, 16, and 18 dB, with up to 200 examples per class/SNR cell. Use `--snrs`, `--limit-per-cell`, and `--seed` to specify a different subset before evaluation. Each selected example retains all 1,024 complex samples.
+
+## Storage and processing
+
+For a `.tar.gz` input, the script streams the regular HDF5 member into `datasets/radioml2018-cache/`. It uses a fixed hash-based output name and avoids extracting archive-supplied paths. Keep enough disk space for both the original archive and its uncompressed HDF5 member.
+
+A completed cache record stores the archive hash and extracted byte count so later preparation runs can reuse the HDF5 file. You can also pass a completed `.h5` or `.hdf5` file directly to skip extraction. A `.crdownload` file is rejected.
+
+The HDF5 reader expects `X` with shape examples × 1024 × 2, `Y` with one-hot class labels, and `Z` with SNR labels. It scans labels in blocks, reproducibly selects row indices, and loads only the selected IQ rows into memory. The full HDF5 dataset stays on disk.
+
+## Model compatibility
+
+The existing normal training, validation calibration, controlled alterations, scoring, and reporting functions accept the prepared 1,024-sample examples. Train a new model on these examples. The earlier generated demonstration used 128-sample examples, and its saved model requires that original length.
+
+The 2018 workflow preserves the same train/validation/test procedure and explicit data provenance. Sampling frequency remains unspecified in the adapter, so spectral plots use cycles per sample. Official-dataset results and generated-data results must be identified by source.
+
+## Current remaining steps
+
+1. Complete the archive download and resolve access to its class metadata.
+2. Confirm the two normal class indices and their modulation names.
+3. Prepare the selected subset and train the models.
+4. Review metrics and failure cases, then update the presentation with these measured outcomes.

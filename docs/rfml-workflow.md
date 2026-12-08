@@ -4,6 +4,8 @@ This workflow implements the meeting decision to fit an anomaly detector on norm
 
 ## Data status
 
+The file selected in Chrome is the 2018.01A HDF5 archive. Use the [2018 preparation workflow](radioml2018.md) for that release. The 2016.10A commands below remain available for the smaller legacy dataset.
+
 RadioML 2016.10A is the intended first external dataset. DeepSig's official download currently requires contact information and email confirmation. Download it through the [DeepSig dataset page](https://www.deepsig.ai/datasets/). Store the official archive locally under `datasets/` or use its path in Downloads. The data itself stays outside Git.
 
 The implementation has been validated with a numeric format fixture and a clearly labeled generated BPSK/QPSK demonstration. The generated demonstration uses rectangular symbols, Gaussian noise, gain variation, phase, and frequency offsets. Its metrics describe that simplified generator. The RadioML evaluation is pending access to the official archive.

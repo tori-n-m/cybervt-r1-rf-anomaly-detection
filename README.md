@@ -8,6 +8,7 @@ R1 studies whether a software-defined radio (SDR) and a signal analysis pipeline
 
 - [Run the laptop IQ demo](docs/laptop-demo.md)
 - [Run the RadioML and Isolation Forest workflow](docs/rfml-workflow.md)
+- [Prepare the RadioML 2018 HDF5 download](docs/radioml2018.md)
 - [Prepare the five minute presentation and demo](docs/final-demo.md)
 - [Review the initial research evidence matrix](docs/research-evidence.md)
 - [Train and evaluate the threshold detector](docs/detector-experiment.md)
